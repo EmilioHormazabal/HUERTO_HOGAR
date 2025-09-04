@@ -21,3 +21,9 @@ body {
     margin: 0;
     padding: 0;
 }
+.mb-3 {
+    background-color: red;
+    width: 100px;;
+    
+}
+
