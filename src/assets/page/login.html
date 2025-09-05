@@ -58,19 +58,28 @@
 </main>
 
 <script>
-    // Validación de formulario con Bootstrap 5 nativo
     (function () {
         'use strict'
         const form = document.getElementById('loginForm')
+
         form.addEventListener('submit', function (event) {
-            if (!form.checkValidity()) {
-                event.preventDefault()
-                event.stopPropagation()
+            event.preventDefault()
+            event.stopPropagation()
+
+            // Forzamos el validador del navegador
+            if (form.checkValidity()) {
+                form.classList.add('was-validated')
+
+                // Redirige al home si todo está validado correctamente
+                window.location.href = '../../index.html'
+            } else {
+                // No es válido, se muestran los errores
+                form.classList.add('was-validated')
             }
-            form.classList.add('was-validated')
         }, false)
     })()
 </script>
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </body>
