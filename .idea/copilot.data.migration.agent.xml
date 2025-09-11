@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AgentMigrationStateService">
+    <option name="pendingSessionIds">
+      <option value="72dac239-d484-4b80-a338-85c8249743f4" />
+    </option>
+    <option name="pendingTurns">
+      <map>
+        <entry key="72dac239-d484-4b80-a338-85c8249743f4">
+          <value>
+            <set>
+              <option value="2b2e501d-5924-4a4e-9a95-9cdbe5f48991" />
+              <option value="00d1971d-449c-4c07-ac95-e04f06249d97" />
+              <option value="90223b1f-9e38-4184-91ee-810b56ab3d68" />
+            </set>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
