@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Carrito de Compras - HuertoHogar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"/>
+</head>
+<body class="bg-fondo">
+<main class="container py-5">
+    <h1 class="mb-4">Carrito de Compras</h1>
+    <div id="carrito-vacio" class="alert alert-info">Tu carrito está vacío.</div>
+    <table id="tabla-carrito" class="table d-none">
+        <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <div id="resumen" class="mt-4"></div>
+    <div id="seleccion-fecha" class="mt-4"></div>
+    <div id="acciones-pedido" class="mt-4"></div>
+    <div id="estado-pedido" class="mt-4"></div>
+    <div id="codigo-seguimiento" class="mt-4"></div>
+</main>
+<script>
+    let carrito = [
+        { nombre: "Manzanas Fuji", precio: 1200, cantidad: 2 },
+        { nombre: "Naranjas Valencia", precio: 1000, cantidad: 1 }
+    ];
+
+    const estados = ["Preparando pedido", "Enviado", "Entregado"];
+    let estadoActual = -1; // -1: no confirmado
+    let fechaEntrega = "";
+    let codigoSeguimiento = "";
+
+    function renderCarrito() {
+        const tabla = document.getElementById("tabla-carrito");
+        const tbody = tabla.querySelector("tbody");
+        const vacio = document.getElementById("carrito-vacio");
+        const resumen = document.getElementById("resumen");
+        tbody.innerHTML = "";
+        let total = 0;
+
+        if (carrito.length === 0) {
+            tabla.classList.add("d-none");
+            vacio.classList.remove("d-none");
+            resumen.innerHTML = "";
+            mostrarSeleccionFecha();
+            mostrarAccionesPedido();
+            mostrarEstadoPedido();
+            mostrarCodigoSeguimiento();
+            return;
+        }
+
+        tabla.classList.remove("d-none");
+        vacio.classList.add("d-none");
+
+        carrito.forEach((item, idx) => {
+            const subtotal = item.precio * item.cantidad;
+            total += subtotal;
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${item.nombre}</td>
+                <td>$${item.precio.toLocaleString()}</td>
+                <td>
+                    <input type="number" min="1" value="${item.cantidad}" class="form-control form-control-sm" style="width:70px"
+                        onchange="actualizarCantidad(${idx}, this.value)" ${estadoActual >= 0 ? "disabled" : ""}>
+                </td>
+                <td>$${subtotal.toLocaleString()}</td>
+                <td>
+                    <button class="btn btn-danger btn-sm" onclick="eliminarProducto(${idx})" ${estadoActual >= 0 ? "disabled" : ""}>Eliminar</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        resumen.innerHTML = `<h4>Total: $${total.toLocaleString()}</h4>`;
+        mostrarSeleccionFecha();
+        mostrarAccionesPedido();
+        mostrarEstadoPedido();
+        mostrarCodigoSeguimiento();
+    }
+
+    function actualizarCantidad(idx, nuevaCantidad) {
+        carrito[idx].cantidad = Math.max(1, parseInt(nuevaCantidad));
+        renderCarrito();
+    }
+
+    function eliminarProducto(idx) {
+        carrito.splice(idx, 1);
+        if (carrito.length === 0) {
+            estadoActual = -1;
+            fechaEntrega = "";
+            codigoSeguimiento = "";
+        }
+        renderCarrito();
+    }
+
+    function mostrarSeleccionFecha() {
+        const div = document.getElementById("seleccion-fecha");
+        if (carrito.length === 0 || estadoActual >= 0) {
+            div.innerHTML = "";
+            return;
+        }
+        div.innerHTML = `
+            <label for="fechaEntrega" class="form-label">Selecciona tu fecha de entrega preferida:</label>
+            <input type="date" id="fechaEntrega" class="form-control mb-2" min="${obtenerFechaMinima()}" required>
+        `;
+    }
+
+    function obtenerFechaMinima() {
+        const hoy = new Date();
+        hoy.setDate(hoy.getDate() + 1);
+        return hoy.toISOString().split('T')[0];
+    }
+
+    function mostrarAccionesPedido() {
+        const acciones = document.getElementById("acciones-pedido");
+        if (carrito.length === 0 || estadoActual >= 0) {
+            acciones.innerHTML = "";
+            return;
+        }
+        acciones.innerHTML = `
+            <button class="btn btn-success" onclick="confirmarPedido()">Confirmar pedido</button>
+        `;
+    }
+
+    function confirmarPedido() {
+        const inputFecha = document.getElementById("fechaEntrega");
+        if (inputFecha && !inputFecha.value) {
+            inputFecha.classList.add("is-invalid");
+            inputFecha.focus();
+            return;
+        }
+        fechaEntrega = inputFecha ? inputFecha.value : "";
+        estadoActual = 0;
+        generarCodigoSeguimiento();
+        mostrarEstadoPedido();
+        mostrarAccionesPedido();
+        mostrarBoleta();
+        mostrarCodigoSeguimiento();
+        mostrarSeleccionFecha();
+    }
+
+    function generarCodigoSeguimiento() {
+        codigoSeguimiento = "HH" + Math.floor(Math.random() * 1000000).toString().padStart(6, "0");
+    }
+
+    function mostrarBoleta() {
+        const resumen = document.getElementById("resumen");
+        let detalle = `
+            <div class="alert alert-success mt-3">
+                <h5>Boleta (simulada)</h5>
+                <ul class="mb-2">
+        `;
+        let total = 0;
+        carrito.forEach(item => {
+            const subtotal = item.precio * item.cantidad;
+            total += subtotal;
+            detalle += `<li>${item.nombre} x${item.cantidad} - $${subtotal.toLocaleString()}</li>`;
+        });
+        detalle += `
+                </ul>
+                <strong>Total: $${total.toLocaleString()}</strong><br>
+                <strong>Fecha de entrega:</strong> ${fechaEntrega}<br>
+                <strong>Código de seguimiento:</strong> ${codigoSeguimiento}<br>
+                ¡Pedido confirmado!
+            </div>
+        `;
+        resumen.innerHTML += detalle;
+    }
+
+    function mostrarEstadoPedido() {
+        const estadoDiv = document.getElementById("estado-pedido");
+        if (estadoActual === -1) {
+            estadoDiv.innerHTML = "";
+            return;
+        }
+        let contenido = `<div class="alert alert-info">Estado: <strong>${estados[estadoActual]}</strong></div>`;
+        if (estadoActual < estados.length - 1) {
+            contenido += `<button class="btn btn-primary" onclick="avanzarEstado()">Avanzar estado</button>`;
+        } else {
+            contenido += `<div class="alert alert-success mt-2">¡Pedido entregado!</div>`;
+        }
+        estadoDiv.innerHTML = contenido;
+    }
+
+    function mostrarCodigoSeguimiento() {
+        const div = document.getElementById("codigo-seguimiento");
+        if (estadoActual === -1) {
+            div.innerHTML = "";
+            return;
+        }
+        div.innerHTML = `
+            <div class="alert alert-secondary">
+                <strong>Código de seguimiento:</strong> ${codigoSeguimiento}<br>
+                <strong>Fecha de entrega:</strong> ${fechaEntrega}
+            </div>
+        `;
+    }
+
+    function avanzarEstado() {
+        if (estadoActual < estados.length - 1) {
+            estadoActual++;
+            mostrarEstadoPedido();
+        }
+    }
+
+    renderCarrito();
+    window.actualizarCantidad = actualizarCantidad;
+    window.eliminarProducto = eliminarProducto;
+    window.confirmarPedido = confirmarPedido;
+    window.avanzarEstado = avanzarEstado;
+</script>
+</body>
+</html>

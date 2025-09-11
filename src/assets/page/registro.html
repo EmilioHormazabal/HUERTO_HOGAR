@@ -1,84 +1,151 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <title>Ingreso - HuertoHogar</title>
-
-    <!-- Estilos personalizados -->
-    <link rel="stylesheet" href="../css/styles.css" />
-
-    <!-- Fuentes -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Reseñas y calificaciones - Huerto Hogar</title>
+    <meta name="description" content="Sección de calificaciones y reseñas de Huerto Hogar - productos frescos del campo hacia ti"/>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous"/>
+    <link rel="stylesheet" href="../css/styles.css"/>
+    <link rel="stylesheet" href="../css/resenia.css"/>
 </head>
-<body>
+<body class="bg-fondo">
+<main>
     <!-- Barra de navegación -->
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <div class="container">
-        <a class="navbar-brand" href="#">HuertoHogar</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu"
-                aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="../../index.html">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link" href="../../index.html#catalogo">Productos</a></li>
-                <li class="nav-item"><a class="nav-link" href="../../index.html#categorias">Categorías</a></li>
-                <li class="nav-item"><a class="nav-link" href="registro.html">Registrarse</a></li>
-                <li class="nav-item"><a class="nav-link" href="login.html">Iniciar sesión</a></li>
-            </ul>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">HuertoHogar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                    aria-controls="navMenu"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../../index.html#bienvenida">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../index.html#catalogo">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../../index.html#categorias">Categorías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="registro.html">Registrarse</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Iniciar sesión</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
-</nav>
+    </nav>
+    <header class="text-center py-4">
+        <img src="../images/Logo_Huerto_Hogar.jpg" alt="Logo de HuertoHogar" class="mb-3" style="max-width: 120px; height: auto;"/>
+        <h1 class="titulo-principal">Reseñas y Calificaciones</h1>
+        <p class="slogan">¡Tu opinión nos ayuda a crecer!</p>
+    </header>
+    <section class="container my-5 d-flex justify-content-center">
+        <div class="card card-resenia shadow p-4 w-100" style="max-width: 500px;">
+            <h2 class="mb-3 text-center color-marron">Comparte tu experiencia</h2>
+            <form id="formResenia" autocomplete="off">
+                <div class="mb-3">
+                    <label for="correo" class="form-label fw-semibold">Correo electrónico</label>
+                    <input type="email" class="form-control" id="correo" placeholder="tu@email.com" required>
+                </div>
+                <div class="mb-3">
+                    <label for="comentario" class="form-label fw-semibold">Comentario</label>
+                    <textarea class="form-control" id="comentario" rows="3" maxlength="250" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Calificación</label>
+                    <div id="estrellas" class="mb-2">
+                        <span class="estrella" data-value="1">&#9733;</span>
+                        <span class="estrella" data-value="2">&#9733;</span>
+                        <span class="estrella" data-value="3">&#9733;</span>
+                        <span class="estrella" data-value="4">&#9733;</span>
+                        <span class="estrella" data-value="5">&#9733;</span>
+                    </div>
+                    <input type="hidden" id="calificacion" required>
+                </div>
+                <div id="mensaje" class="mb-2"></div>
+                <button class="btn btn-verde w-100 fw-bold" type="submit">Enviar reseña</button>
+            </form>
+            <hr class="my-4"/>
+            <h3 class="mb-3 text-center color-marron">Reseñas recientes</h3>
+            <ul id="listaResenias" class="list-group list-group-flush"></ul>
+        </div>
+    </section>
+    <footer class="text-center py-3 bg-fondo text-secondary">
+        <small>&copy; 2025 Huerto Hogar | <a href="#" class="text-success">Síguenos en redes sociales</a></small>
+    </footer>
+</main>
+<script>
+    // Almacenamiento en memoria
+    const resenias = [];
 
-<!--Formulario de registro-->
+    // Estrellas interactivas
+    const estrellas = document.querySelectorAll('.estrella');
+    const calificacionInput = document.getElementById('calificacion');
+    estrellas.forEach(estrella => {
+        estrella.addEventListener('mouseenter', function () {
+            pintarEstrellas(this.dataset.value);
+        });
+        estrella.addEventListener('mouseleave', function () {
+            pintarEstrellas(calificacionInput.value);
+        });
+        estrella.addEventListener('click', function () {
+            calificacionInput.value = this.dataset.value;
+            pintarEstrellas(this.dataset.value);
+        });
+    });
+    function pintarEstrellas(valor) {
+        estrellas.forEach(e => {
+            e.classList.toggle('seleccionada', e.dataset.value <= valor);
+        });
+    }
 
-<form action="../../index.html" method="GET" class="registro" novalidate>
-    <h3 class="titulo">Ingresa tus datos para registrarte</h3>
-  <div class="col-md-4 position-relative">
-    <label for="validationTooltip01" class="form-label">Nombre</label>
-    <input type="text" class="form-control" id="validationTooltip01">
-    <div class="valid-tooltip">
-      Looks good!
-    </div>
-  </div>
-  <div class="col-md-4 position-relative">
-    <label for="validationTooltip02" class="form-label">Apellido</label>
-    <input type="text" class="form-control" id="validationTooltip02">
-    <div class="valid-tooltip">
-      Looks good!
-    </div>
-  </div>
-  <div class="col-md-4 position-relative">
-    <label for="validationTooltipUsername" class="form-label">Correo</label>
-    <div class="input-group has-validation">
-      <span class="input-group-text" id="validationTooltipUsernamePrepend">@</span>
-      <input type="text" class="form-control" id="validationTooltipUsername" aria-describedby="validationTooltipUsernamePrepend">
-      <div class="invalid-tooltip">
-        Please choose a unique and valid username.
-      </div>
-    </div>
-  </div>
-  <div class="col-md-4 position-relative">
-    <label for="validationTooltip01" class="form-label">Contraseña</label>
-    <input type="password" class="form-control" id="validationTooltip01">
-    <div class="valid-tooltip">
-      Looks good!
-    </div>
-  </div>
-  <div class="col-md-4 position-relative">
-    <label for="validationTooltip01" class="form-label">Dirección</label>
-    <input type="text" class="form-control" id="validationTooltip01">
-    <div class="valid-tooltip">
-      Looks good!
-    </div>
-  </div>
-  <div class="col-12">
-  <button class="btn btn-primary" type="submit">Confirmar</button>
-    
-  </div>
-</form>
-     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>   
+    document.getElementById("formResenia").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const correo = document.getElementById("correo").value.trim();
+        const comentario = document.getElementById("comentario").value.trim();
+        const calificacion = document.getElementById("calificacion").value;
+        const mensaje = document.getElementById("mensaje");
+
+        mensaje.textContent = "";
+        mensaje.className = "";
+
+        if (!correo || !comentario || !calificacion) {
+            mensaje.textContent = "Completa todos los campos.";
+            mensaje.className = "text-danger";
+            return;
+        }
+        if (!/^[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}$/.test(correo)) {
+            mensaje.textContent = "Correo inválido.";
+            mensaje.className = "text-danger";
+            return;
+        }
+        resenias.unshift({ correo, comentario, calificacion });
+        mensaje.textContent = "¡Reseña enviada!";
+        mensaje.className = "text-success";
+        this.reset();
+        calificacionInput.value = "";
+        pintarEstrellas(0);
+        renderResenias();
+    });
+
+    function renderResenias() {
+        const lista = document.getElementById("listaResenias");
+        lista.innerHTML = "";
+        resenias.forEach(r => {
+            const li = document.createElement("li");
+            li.className = "list-group-item";
+            li.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-semibold">${r.correo.replace(/(.{2}).+(@.+)/, "$1***$2")}</span>
+                    <span>
+                        ${'<span class="estrella seleccionada">&#9733;</span>'.repeat(r.calificacion)}
+                        ${'<span class="estrella">&#9733;</span>'.repeat(5 - r.calificacion)}
+                    </span>
+                </div>
+                <div class="text-secondary">${r.comentario}</div>
+            `;
+            lista.appendChild(li);
+        });
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </body>
 </html>

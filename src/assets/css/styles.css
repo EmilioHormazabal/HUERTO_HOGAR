@@ -1,285 +1,62 @@
-/* Variables de colores y tipografías */
-:root {
-    --color-fondo: #F7F7F7;
-    --color-verde: #2E8B57;
-    --color-amarillo: #FFD700;
-    --color-marron: #8B4513;
-    --texto-principal: #333333;
-    --texto-secundario: #666666;
-    --fuente-principal: 'Montserrat', sans-serif;
-    --fuente-encabezado: 'Playfair Display', serif;
-}
+/* Mejora de accesibilidad y contraste */
 
-/* Estilos base */
-body {
-    background-color: var(--color-fondo);
-    background-image: url('../images/papel-textura.jpg');
-    background-repeat: repeat;
-    background-size: auto;
-    font-family: var(--fuente-principal);
-    color: var(--texto-principal);
-    margin: 0;
-    padding: 0;
-}
-
-.bg-fondo {
-    background-color: var(--color-fondo);
-}
-
-.text-secundario {
-    color: var(--texto-secundario) !important;
-}
-
-/* Header */
-.titulo-principal {
-    font-family: var(--fuente-encabezado);
-    color: var(--color-marron);
-    font-weight: 700;
-    font-size: 3rem;
-    margin-bottom: 0.25rem;
-}
-
-.slogan {
-    font-family: var(--fuente-principal);
-    color: var(--color-verde);
-    font-weight: 600;
-    font-size: 1.4rem;
-    margin: 0;
-    letter-spacing: 2px;
-}
-
-/* Bienvenida */
-.bienvenida h2 {
-    font-family: var(--fuente-encabezado);
-    color: var(--color-marron);
-    font-weight: 700;
-    font-size: 2.8rem;
-    margin-bottom: 1rem;
-}
-
-.bienvenida p {
-    font-size: 1.2rem;
-    line-height: 1.6;
-}
-
-/* Catálogo */
-.catalogo h2 {
-    font-family: var(--fuente-encabezado);
-    color: var(--color-marron);
-    font-weight: 700;
-    font-size: 2.5rem;
-}
-
-.card {
-    border: none;
-    border-radius: 0.7rem;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
-    transition: transform 0.2s ease-in-out;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-}
-
-.card-img-top {
-    border-top-left-radius: 0.7rem;
-    border-top-right-radius: 0.7rem;
-    object-fit: cover;
-    height: 200px;
-    width: 100%;
-}
-
-.card-body {
-    padding: 1rem 1.25rem;
-}
-
-.card-title {
-    font-family: var(--fuente-encabezado);
-    color: var(--color-marron);
-    font-weight: 700;
-    font-size: 1.5rem;
-}
-
-.card-text {
-    font-family: var(--fuente-principal);
-    color: var(--texto-secundario);
-    font-size: 1rem;
-    margin-bottom: 0.75rem;
-}
-
+/* Botón verde: mayor contraste y foco visible */
 .btn-verde {
-    background-color: var(--color-verde);
+    background: var(--color-verde);
+    color: #fff;
     border: none;
-    color: white;
-    font-weight: 700;
-    border-radius: 0.5rem;
-    padding: 0.6rem 1.25rem;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
+    transition: background 0.2s, box-shadow 0.2s;
+    outline: none;
+    box-shadow: none;
+}
+.btn-verde:hover, .btn-verde:focus {
+    background: var(--color-verde-oscuro);
+    color: #fff;
+    outline: 2px solid #ffd600;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px #ffd60055;
 }
 
-.btn-verde:hover {
-    background-color: #276948; /* Verde oscuro para hover */
+/* Inputs y selects: foco visible y mayor contraste */
+.form-control:focus, .form-select:focus, textarea:focus {
+    border-color: var(--color-verde-oscuro);
+    box-shadow: 0 0 0 3px #ffd60055;
+    outline: 2px solid #ffd600;
+    outline-offset: 1px;
 }
 
-/* Footer */
-footer {
-    background-color: var(--color-fondo);
-    font-family: var(--fuente-principal);
-    color: var(--texto-secundario);
-    font-size: 0.9rem;
+/* Enlaces: subrayado al enfocar y mayor contraste */
+a, .nav-link {
+    color: var(--color-verde-oscuro);
+    text-decoration: none;
+    transition: color 0.2s, text-decoration 0.2s;
 }
-
-/* Login específico */
-.card-login {
-    max-width: 400px;
-    width: 100%;
-    padding: 2rem 2rem 2.5rem 2rem;
-    border-radius: 0.7rem;
-    box-shadow: 0 2px 12px rgb(0 0 0 / 0.1);
-    background-color: white;
-    margin: auto;
-}
-
-.card-login h1.titulo-principal {
-    font-family: var(--fuente-encabezado);
+a:hover, a:focus, .nav-link:hover, .nav-link:focus {
     color: var(--color-marron);
-    font-weight: 700;
-    font-size: 2.8rem;
-    margin-bottom: 1.5rem;
-    text-align: center;
+    text-decoration: underline;
+    outline: 2px solid #ffd600;
+    outline-offset: 2px;
 }
 
-form label.form-label {
-    font-family: var(--fuente-principal);
-    color: var(--texto-principal);
+/* Mejor contraste para feedback de error y éxito */
+.text-danger, .invalid-feedback {
+    color: #b71c1c !important;
+    font-weight: 600;
+}
+.text-success {
+    color: #2e7d32 !important;
     font-weight: 600;
 }
 
-form input.form-control {
-    font-family: var(--fuente-principal);
-    font-size: 1rem;
-    border-radius: 0.5rem;
+/* Mejor foco para elementos interactivos */
+button:focus, input[type="checkbox"]:focus, input[type="radio"]:focus {
+    outline: 2px solid #ffd600;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px #ffd60055;
 }
-
-form .form-text {
-    font-family: var(--fuente-principal);
-    color: var(--texto-secundario);
-}
-
-form .form-check-label {
-    font-family: var(--fuente-principal);
-    color: var(--texto-principal);
-    cursor: pointer;
-}
-
-.btn-verde.login-btn {
-    background-color: var(--color-verde);
-    border: none;
-    color: white;
-    font-weight: 700;
-    border-radius: 0.5rem;
-    padding: 0.6rem 1.25rem;
-    font-size: 1.1rem;
-    width: 100%;
-    transition: background-color 0.3s ease;
-}
-
-.btn-verde.login-btn:hover {
-    background-color: #276948;
-}
-
-/* Bootstrap validation styles */
-.was-validated .form-control:invalid,
-.form-control.is-invalid {
-    border-color: #dc3545;
-    padding-right: 2.25rem;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23dc3545' viewBox='0 0 12 12'%3e%3cpath d='M7.698 10.055L5.25 7.607 2.802 10.055l-.806-.806L4.187 6.75 1.996 4.56l.806-.807 2.448 2.448 2.448-2.448.807.807-2.19 2.19 2.451 2.452z'/%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right calc(0.375em + 0.1875rem) center;
-    background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
-}
-
-.was-validated .form-control:valid,
-.form-control.is-valid {
-    border-color: #198754;
-    padding-right: 2.25rem;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23198754' viewBox='0 0 12 12'%3e%3cpath d='M10.854 3.646L7.25 7.25 5.5 5.5 4.146 6.854l3.604 3.604 4-4-3.604-3.604z'/%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right calc(0.375em + 0.1875rem) center;
-    background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .titulo-principal {
-        font-size: 2.2rem;
-    }
-
-    .bienvenida h2,
-    .catalogo h2 {
-        font-size: 2rem;
-    }
-
-    .card-img-top {
-        height: 150px;
-    }
-}
-
-@media (max-width: 480px) {
-    .card-login {
-        padding: 1.5rem 1.5rem 2rem 1.5rem;
-    }
-    .card-login h1.titulo-principal {
-        font-size: 2rem;
-    }
-}
-
-/*Reseña page*/
-footer.footerRs{
-    position: absolute;
-    bottom: 0%;
-    width: 100%;
-    height: 5%;
-    text-align: center;
-}
-.list-group-flush{
-    width: 40%;
-    margin-top: 5%;
-    position: relative;
-    margin-left: 8%;
-    border-radius: 20px 70px 40px 140px;
-}
-
-.sidebar-rightRs{
-    margin-top: -26.7%;
-    margin-left: 55%;
-    width: 40%;
-}
-
-.btn.btn-primary{
-    margin-top: 4%;
-    background-color: var(--color-marron);
-    border-color: #8B4513;
-}
-    
-/* Registro.html*/
-.registro {
-    width: 85%;
-    margin-left: 500PX;
-    margin-top: 150px;
-}
-.titulo {
-
-    font-family: var(--fuente-encabezado);
-    color: var(--color-marron);
-    
-}
-
-.equipo-img {
-    width: 120px;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 50%;
+body.bg-fondo {
+    background: linear-gradient(135deg, #e8f5e9cc 0%, #fffde7cc 100%),
+    url('../images/papel-textura.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-blend-mode: lighten;
 }
