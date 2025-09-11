@@ -55,9 +55,48 @@
     </p>
 </section>
 
-<!-- Catálogo de productos -->
-<section id="catalogo" class="container mb-5" aria-labelledby="catalogo-title">
-    <h2 id="catalogo-title" class="text-center mb-4">Nuestros Productos</h2>
+<!-- Categorías con descripción -->
+<section id="categorias" class="container mb-5" aria-labelledby="categorias-title">
+    <h2 id="categorias-title" class="text-center mb-4">Categorías de Productos</h2>
+    <div class="row g-4">
+        <article class="col-md-6 col-lg-3 border rounded p-3">
+            <a href="#frutas"><h3 class="fw-bold" style="color: var(--color-marron);">Frutas Frescas</h3></a>
+            <p class="text-secondary">
+                Selección directa del campo con frescura y sabor insuperables. Vitaminas esenciales para tu dieta diaria.
+            </p>
+        </article>
+        <article class="col-md-6 col-lg-3 border rounded p-3">
+            <a href="#verduras"><h3 class="fw-bold" style="color: var(--color-marron);">Verduras Orgánicas</h3></a>
+            <p class="text-secondary">
+                Cultivadas sin pesticidas para un sabor auténtico y saludable. Perfectas para tus platillos diarios.
+            </p>
+        </article>
+        <article class="col-md-6 col-lg-3 border rounded p-3">
+            <a href="#productos"><h3 class="fw-bold" style="color: var(--color-marron);">Productos Orgánicos</h3></a>
+            <p class="text-secondary">
+                Aceites, semillas y mucho más para apoyar tu estilo de vida saludable y sostenible.
+            </p>
+        </article>
+        <article class="col-md-6 col-lg-3 border rounded p-3">
+            <a href="#lacteos"><h3 class="fw-bold" style="color: var(--color-marron);">Lácteos</h3></a>
+            <p class="text-secondary">
+                Productos lácteos naturales con el mejor sabor y calidad.
+            </p>
+        </article>
+
+        <article class="col-md-6 col-lg-3 border rounded p-3">
+            <a href="#catalogo"><h3 class="fw-bold" style="color: var(--color-marron);">Catalogo</h3></a>
+            <p class="text-secondary">
+                Todos los productos disponibles
+            </p>
+        </article>
+        
+    </div>
+</section>
+
+<!-- Frutas -->
+<section id="frutas" class="container mb-5" aria-labelledby="frutas-title">
+    <h2 id="catalogo-title" class="text-center mb-4">Frutas frescas</h2>
     <div class="row g-4">
         <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
             <img src="assets/images/manzanas-fuji.jpg" alt="Manzanas Fuji" class="card-img-top" />
@@ -103,38 +142,266 @@
         </article>
     </div>
 </section>
-
-<!-- Categorías con descripción -->
-<section id="categorias" class="container mb-5" aria-labelledby="categorias-title">
-    <h2 id="categorias-title" class="text-center mb-4">Categorías de Productos</h2>
+<!--Verduras 2-->
+<section id="verduras" class="container mb-5" aria-labelledby="frutas-title">
+    <h2 id="catalogo-title" class="text-center mb-4">Verduras frescas</h2>
     <div class="row g-4">
-        <article class="col-md-6 col-lg-3 border rounded p-3">
-            <h3 class="fw-bold" style="color: var(--color-marron);">Frutas Frescas</h3>
-            <p class="text-secondary">
-                Selección directa del campo con frescura y sabor insuperables. Vitaminas esenciales para tu dieta diaria.
-            </p>
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/zanahoriasOrganicas.jpg" alt="Zanahoraias Organicas" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Zanahorias Orgnicas</h3>
+                <p class="card-text text-secondary">
+                    Precio: $900 CLP por kilo<br />
+                    Stock: 100 kilos<br />
+                    Origen: Región Metropolitana<br />
+                    PExcelente fuente de vitamina A y fibra, ideales para ensaladas, jugos o como snack saludable
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
         </article>
-        <article class="col-md-6 col-lg-3 border rounded p-3">
-            <h3 class="fw-bold" style="color: var(--color-marron);">Verduras Orgánicas</h3>
-            <p class="text-secondary">
-                Cultivadas sin pesticidas para un sabor auténtico y saludable. Perfectas para tus platillos diarios.
-            </p>
+
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/espinacasFrexcas.jpg" alt="Espinacas frescas" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Espinacas frescas</h3>
+                <p class="card-text text-secondary">
+                    Precio: $700 CLP por 500gr en bolsa<br />
+                    Stock: 80 bolsas<br />
+                    Origen: Región Metropolitana<br />
+                    Estas espinacas son cultivadas bajo prácticas orgánicas que garantizan su calidad y valor nutricional
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
         </article>
-        <article class="col-md-6 col-lg-3 border rounded p-3">
-            <h3 class="fw-bold" style="color: var(--color-marron);">Productos Orgánicos</h3>
-            <p class="text-secondary">
-                Aceites, semillas y mucho más para apoyar tu estilo de vida saludable y sostenible.
-            </p>
+
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/pimientos.jpg" alt="pimientos" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Pimientos tricolores</h3>
+                <p class="card-text text-secondary">
+                    Precio: $1500 CLP por kilo<br />
+                    Stock: 120 kg<br />
+                    Origen: Región Metropolitana<br />
+                    Ricos en antioxidantes y vitaminas, estos pimientos añaden un toque vibrante y saludable a cualquier receta.
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
         </article>
-        <article class="col-md-6 col-lg-3 border rounded p-3">
-            <h3 class="fw-bold" style="color: var(--color-marron);">Lácteos</h3>
-            <p class="text-secondary">
-                Productos lácteos naturales con el mejor sabor y calidad.
-            </p>
+
+    </div>
+</section>
+<!--Productos organicos 2-->
+<section id="productos" class="container mb-5" aria-labelledby="frutas-title">
+    <h2 id="catalogo-title" class="text-center mb-4">Productos organicos</h2>
+    <div class="row g-4">
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/miel.jpg" alt="Espinacas frescas" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Miel órganica</h3>
+                <p class="card-text text-secondary">
+                    Precio: $5000 CLP por 500gr en frasco<br />
+                    Stock: 50 frascos<br />
+                    Origen: Región Metropolitana<br />
+                    Perfecta para endulzar de manera natural tus comidas y bebidas.
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/quinoa.jpg" alt="Espinacas frescas" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Quinoa órganica</h3>
+                <p class="card-text text-secondary">
+                    Precio: $6500 CLP por kg en bolsa<br />
+                    Stock: 50 bolsas<br />
+                    Origen: Región Metropolitana<br />
+                    Perfecta para adquirir un carbohidrato sano y lleno de minerales.
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
         </article>
     </div>
 </section>
 
+<!--Lacteos 2-->
+<section id="lacteos" class="container mb-5" aria-labelledby="frutas-title">
+    <h2 id="catalogo-title" class="text-center mb-4">Lacteos</h2>
+    <div class="row g-4">
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/leche.jpg" alt="Espinacas frescas" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Leche Entera</h3>
+                <p class="card-text text-secondary">
+                    Precio: $990 CLP por Litro<br />
+                    Stock: 35 litros bolsas<br />
+                    Origen: Región Metropolitana<br />
+                    Perfecta para adquirir calcio y proteina que aporte energía a tus huesos y vida.
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
+        </article>
+    </div>
+</section>
+
+
+<section id="catalogo" class="container mb-5" aria-labelledby="frutas-title">
+    <h2 id="catalogo-title" class="text-center mb-4">Catalogo Completo</h2>
+    <div class="row g-4">
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/manzanas-fuji.jpg" alt="Manzanas Fuji" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Manzanas Fuji</h3>
+                <p class="card-text text-secondary">
+                    Precio: $1,200 CLP por kilo<br />
+                    Stock: 150 kilos<br />
+                    Origen: Valle de Maule<br />
+                    Manzanas crujientes y dulces, ideales para la familia.
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Manzanas Fuji al carrito">Agregar</button>
+            </section>
+        </article>
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/naranjas-valencia.jpg" alt="Naranjas Valencia" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Naranjas Valencia</h3>
+                <p class="card-text text-secondary">
+                    Precio: $1,000 CLP por kilo<br />
+                    Stock: 200 kilos<br />
+                    Origen: Región de O’Higgins<br />
+                    Perfectas para jugos frescos y saludables.
+                </p>
+                <button class="btn btn-verde w-100" type="button"
+                        aria-label="Agregar Naranjas Valencia al carrito">Agregar</button>
+            </section>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/platanos-cavendish.jpg" alt="Plátanos Cavendish" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Plátanos Cavendish</h3>
+                <p class="card-text text-secondary">
+                    Precio: $800 CLP por kilo<br />
+                    Stock: 250 kilos<br />
+                    Origen: Región Metropolitana<br />
+                    Plátanos maduros, fuente ideal de potasio.
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/zanahoriasOrganicas.jpg" alt="Zanahoraias Organicas" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Zanahorias Orgnicas</h3>
+                <p class="card-text text-secondary">
+                    Precio: $900 CLP por kilo<br />
+                    Stock: 100 kilos<br />
+                    Origen: Región Metropolitana<br />
+                    PExcelente fuente de vitamina A y fibra, ideales para ensaladas, jugos o como snack saludable
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/espinacasFrexcas.jpg" alt="Espinacas frescas" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Espinacas frescas</h3>
+                <p class="card-text text-secondary">
+                    Precio: $700 CLP por 500gr en bolsa<br />
+                    Stock: 80 bolsas<br />
+                    Origen: Región Metropolitana<br />
+                    Estas espinacas son cultivadas bajo prácticas orgánicas que garantizan su calidad y valor nutricional
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/pimientos.jpg" alt="pimientos" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Pimientos tricolores</h3>
+                <p class="card-text text-secondary">
+                    Precio: $1500 CLP por kilo<br />
+                    Stock: 120 kg<br />
+                    Origen: Región Metropolitana<br />
+                    Ricos en antioxidantes y vitaminas, estos pimientos añaden un toque vibrante y saludable a cualquier receta.
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/miel.jpg" alt="Espinacas frescas" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Miel órganica</h3>
+                <p class="card-text text-secondary">
+                    Precio: $5000 CLP por 500gr en frasco<br />
+                    Stock: 50 frascos<br />
+                    Origen: Región Metropolitana<br />
+                    Perfecta para endulzar de manera natural tus comidas y bebidas.
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/quinoa.jpg" alt="Espinacas frescas" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Quinoa órganica</h3>
+                <p class="card-text text-secondary">
+                    Precio: $6500 CLP por kg en bolsa<br />
+                    Stock: 50 bolsas<br />
+                    Origen: Región Metropolitana<br />
+                    Perfecta para adquirir un carbohidrato sano y lleno de minerales.
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
+        </article>
+
+        <article class="col-12 col-md-6 col-lg-4 card shadow-sm rounded">
+            <img src="assets/images/leche.jpg" alt="Espinacas frescas" class="card-img-top" />
+            <section class="card-body">
+                <h3 class="card-title">Leche Entera</h3>
+                <p class="card-text text-secondary">
+                    Precio: $990 CLP por Litro<br />
+                    Stock: 35 litros bolsas<br />
+                    Origen: Región Metropolitana<br />
+                    Perfecta para adquirir calcio y proteina que aporte energía a tus huesos y vida.
+                </p>
+                <button class="btn btn-verde w-100" type="button" aria-label="Agregar Plátanos Cavendish al carrito">
+                    Agregar
+                </button>
+            </section>
+        </article>
+
+    </div>
+</section>
 <!-- Footer -->
 <footer class="text-center py-3 bg-fondo text-secondary">
     <small>&copy; 2025 Huerto Hogar | <a href="#" class="text-success">Síguenos en redes sociales</a></small>
