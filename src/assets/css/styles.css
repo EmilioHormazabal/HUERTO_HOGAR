@@ -264,3 +264,16 @@ footer.footerRs{
     border-color: #8B4513;
 }
     
+/* Registro.html*/
+.registro {
+    width: 85%;
+    margin-left: 500PX;
+    margin-top: 150px;
+}
+.titulo {
+
+    font-family: var(--fuente-encabezado);
+    color: var(--color-marron);
+    
+}
+

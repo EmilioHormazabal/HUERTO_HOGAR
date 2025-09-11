@@ -1,8 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <title>Ingreso - HuertoHogar</title>
+
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="../css/styles.css" />
+
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
 </head>
 <body>
     <!-- Barra de navegación -->
@@ -16,14 +22,62 @@
         <div class="collapse navbar-collapse" id="navMenu">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link" href="../../index.html">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link" href="#catalogo">Productos</a></li>
-                <li class="nav-item"><a class="nav-link" href="#categorias">Categorías</a></li>
+                <li class="nav-item"><a class="nav-link" href="../../index.html#catalogo">Productos</a></li>
+                <li class="nav-item"><a class="nav-link" href="../../index.html#categorias">Categorías</a></li>
                 <li class="nav-item"><a class="nav-link" href="registro.html">Registrarse</a></li>
                 <li class="nav-item"><a class="nav-link" href="login.html">Iniciar sesión</a></li>
             </ul>
         </div>
     </div>
 </nav>
+
+<!--Formulario de registro-->
+
+<form action="../../index.html" method="GET" class="registro" novalidate>
+    <h3 class="titulo">Ingresa tus datos para registrarte</h3>
+  <div class="col-md-4 position-relative">
+    <label for="validationTooltip01" class="form-label">Nombre</label>
+    <input type="text" class="form-control" id="validationTooltip01">
+    <div class="valid-tooltip">
+      Looks good!
+    </div>
+  </div>
+  <div class="col-md-4 position-relative">
+    <label for="validationTooltip02" class="form-label">Apellido</label>
+    <input type="text" class="form-control" id="validationTooltip02">
+    <div class="valid-tooltip">
+      Looks good!
+    </div>
+  </div>
+  <div class="col-md-4 position-relative">
+    <label for="validationTooltipUsername" class="form-label">Correo</label>
+    <div class="input-group has-validation">
+      <span class="input-group-text" id="validationTooltipUsernamePrepend">@</span>
+      <input type="text" class="form-control" id="validationTooltipUsername" aria-describedby="validationTooltipUsernamePrepend">
+      <div class="invalid-tooltip">
+        Please choose a unique and valid username.
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 position-relative">
+    <label for="validationTooltip01" class="form-label">Contraseña</label>
+    <input type="password" class="form-control" id="validationTooltip01">
+    <div class="valid-tooltip">
+      Looks good!
+    </div>
+  </div>
+  <div class="col-md-4 position-relative">
+    <label for="validationTooltip01" class="form-label">Dirección</label>
+    <input type="text" class="form-control" id="validationTooltip01">
+    <div class="valid-tooltip">
+      Looks good!
+    </div>
+  </div>
+  <div class="col-12">
+  <button class="btn btn-primary" type="submit">Confirmar</button>
+    
+  </div>
+</form>
      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>   
 </body>
 </html>
