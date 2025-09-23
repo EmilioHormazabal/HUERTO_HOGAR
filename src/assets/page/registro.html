@@ -9,6 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous"/>
     <link rel="stylesheet" href="../css/styles.css"/>
     <link rel="stylesheet" href="../css/resenia.css"/>
+
 </head>
 <body class="bg-fondo">
 <main>
@@ -34,38 +35,24 @@
     </nav>
     <header class="text-center py-4">
         <img src="../images/Logo_Huerto_Hogar.jpg" alt="Logo de HuertoHogar" class="mb-3" style="max-width: 120px; height: auto;"/>
-        <h1 class="titulo-principal">Reseñas y Calificaciones</h1>
-        <p class="slogan">¡Tu opinión nos ayuda a crecer!</p>
+        <h1 class="titulo-principal">Registrate</h1>
     </header>
     <section class="container my-5 d-flex justify-content-center">
         <div class="card card-resenia shadow p-4 w-100" style="max-width: 500px;">
-            <h2 class="mb-3 text-center color-marron">Comparte tu experiencia</h2>
+            <h2 class="mb-3 text-center color-marron">Ingresa tus datos</h2>
             <form id="formResenia" autocomplete="off">
                 <div class="mb-3">
                     <label for="correo" class="form-label fw-semibold">Correo electrónico</label>
                     <input type="email" class="form-control" id="correo" placeholder="tu@email.com" required>
                 </div>
                 <div class="mb-3">
-                    <label for="comentario" class="form-label fw-semibold">Comentario</label>
-                    <textarea class="form-control" id="comentario" rows="3" maxlength="250" required></textarea>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Calificación</label>
-                    <div id="estrellas" class="mb-2">
-                        <span class="estrella" data-value="1">&#9733;</span>
-                        <span class="estrella" data-value="2">&#9733;</span>
-                        <span class="estrella" data-value="3">&#9733;</span>
-                        <span class="estrella" data-value="4">&#9733;</span>
-                        <span class="estrella" data-value="5">&#9733;</span>
-                    </div>
-                    <input type="hidden" id="calificacion" required>
+                    <label for="comentario" class="form-label fw-semibold">Contraseña</label><br>
+                    <input type="password" id="Password">
                 </div>
                 <div id="mensaje" class="mb-2"></div>
-                <button class="btn btn-verde w-100 fw-bold" type="submit">Enviar reseña</button>
+                <button class="btn btn-verde w-100 fw-bold" type="submit">Registrarse</button>
             </form>
             <hr class="my-4"/>
-            <h3 class="mb-3 text-center color-marron">Reseñas recientes</h3>
-            <ul id="listaResenias" class="list-group list-group-flush"></ul>
         </div>
     </section>
     <footer class="text-center py-3 bg-fondo text-secondary">
