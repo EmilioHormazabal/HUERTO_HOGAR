@@ -60,3 +60,19 @@ body.bg-fondo {
     background-size: cover;
     background-blend-mode: lighten;
 }
+
+.contenedor-password {
+    display: inline-flex;
+    border: 2px solid;
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+}
+.icon {
+    height: 20px;
+    margin: 5px;
+    cursor: pointer;
+}
+.contenedor-input {
+    width: 100%;
+}
