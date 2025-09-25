@@ -1,0 +1,78 @@
+/* Mejora de accesibilidad y contraste */
+
+/* Botón verde: mayor contraste y foco visible */
+.btn-verde {
+    background: var(--color-verde);
+    color: #fff;
+    border: none;
+    transition: background 0.2s, box-shadow 0.2s;
+    outline: none;
+    box-shadow: none;
+}
+.btn-verde:hover, .btn-verde:focus {
+    background: var(--color-verde-oscuro);
+    color: #fff;
+    outline: 2px solid #ffd600;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px #ffd60055;
+}
+
+/* Inputs y selects: foco visible y mayor contraste */
+.form-control:focus, .form-select:focus, textarea:focus {
+    border-color: var(--color-verde-oscuro);
+    box-shadow: 0 0 0 3px #ffd60055;
+    outline: 2px solid #ffd600;
+    outline-offset: 1px;
+}
+
+/* Enlaces: subrayado al enfocar y mayor contraste */
+a, .nav-link {
+    color: var(--color-verde-oscuro);
+    text-decoration: none;
+    transition: color 0.2s, text-decoration 0.2s;
+}
+a:hover, a:focus, .nav-link:hover, .nav-link:focus {
+    color: var(--color-marron);
+    text-decoration: underline;
+    outline: 2px solid #ffd600;
+    outline-offset: 2px;
+}
+
+/* Mejor contraste para feedback de error y éxito */
+.text-danger, .invalid-feedback {
+    color: #b71c1c !important;
+    font-weight: 600;
+}
+.text-success {
+    color: #2e7d32 !important;
+    font-weight: 600;
+}
+
+/* Mejor foco para elementos interactivos */
+button:focus, input[type="checkbox"]:focus, input[type="radio"]:focus {
+    outline: 2px solid #ffd600;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px #ffd60055;
+}
+body.bg-fondo {
+    background: linear-gradient(135deg, #e8f5e9cc 0%, #fffde7cc 100%),
+    url('../images/papel-textura.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-blend-mode: lighten;
+}
+
+.contenedor-password {
+    display: inline-flex;
+    border: 2px solid;
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+}
+.icon {
+    height: 20px;
+    margin: 5px;
+    cursor: pointer;
+}
+.contenedor-input {
+    width: 100%;
+}
