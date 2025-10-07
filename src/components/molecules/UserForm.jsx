@@ -3,7 +3,7 @@ import Button from "../atoms/Button";
 
 import { useHistory } from "react-router-dom";
 import { addUser } from "../../services/firestoreService";
-import { validarCorreo, validarMayoriaEdad, validarNombre, validarRun } from "../../utils/Validaciones";
+import { validarCorreo, validarMayoriaEdad, validarNombre, validarRun } from "./utils/Validaciones";
 
 const UserForm = () => {
     const [form, setForm] = useState({ run:"", nombre:"", correo:"", clave:"", fecha:""});

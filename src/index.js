@@ -1,17 +1,29 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+document.addEventListener("DOMContentLoaded", () =>{
+  const form = document.getElementById("UserForm");
+  const runImput= document.getElementById("run");
+  const correoInput = document.getElementById("correo");
+  const claveInput = document.getElementById("clave");
+  const fechaInput = document.getElementById("fecha");
+  const nombreInput= document.getElementById("nombre");
+  
+  if (!form) return console.error();("no se logró visualizar el documento.");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    //mensaje.innerText = "";
+
+    const run = runImput.value.trim().toUpperCase();
+    const nombre = nombreInput.value.trim();
+    const correo = correoInput.value.trim();
+    //const clave = claveInput.value.trim();
+    const fecha = fechaInput.value;
+
+    //if (!validarRun(run)) return mensaje.innerText("Run incorrecto");
+    //if (!validarNombre(nombre)) return mensaje.innerText("Nombre en blanco");
+    //if (!validarCorreo(correo)) mensaje.innerText("Correo incorrecto");
+    //if (!validarMayoriaEdad(fecha)) return mensaje.innerText("Debe ser mayor de edad (18 años).");
+
+  })
+})
