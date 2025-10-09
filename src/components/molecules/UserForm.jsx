@@ -1,9 +1,9 @@
 import { useState } from "react";
 import Button from "../atoms/Button";
 
-import { useHistory } from "react-router-dom";
+import { useHistory } from  "react-router-dom";
 import { addUser } from "../../services/firestoreService";
-import { validarCorreo, validarMayoriaEdad, validarNombre, validarRun } from "./utils/Validaciones";
+import { validarCorreo, validarMayoriaEdad, validarNombre, validarRun } from "../../utils/validaciones";
 
 const UserForm = () => {
     const [form, setForm] = useState({ run:"", nombre:"", correo:"", clave:"", fecha:""});
@@ -30,7 +30,7 @@ const UserForm = () => {
     };
 
     return (
-        <form onsubmit={handleSubmit}>
+        <form onSubmit={handleSubmit}>
             <input id="run" label="RUN" value={form.run} onChange={handleChange}> </input>
             <input id="nombre" label="Nombre" value={form.nombre} onChange={handleChange}> </input>
             <input id="correo" label="Correo" type="email" value={form.correo} onChange={handleChange}> </input>
