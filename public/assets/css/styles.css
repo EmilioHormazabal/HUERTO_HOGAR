@@ -76,3 +76,55 @@ body.bg-fondo {
 .contenedor-input {
     width: 100%;
 }
+
+/*Nuevo*/
+
+/*Barra de productos, categorias...*/
+
+.navbar.navbar-expand-lg.navbar-light.bg-light{
+    margin-left: -60%;
+}
+.navbar.navbar-expand-lg.navbar-light.bg-light .collapse.navbar-collapse{
+    color: #2e7d32;
+    margin-right: 90%;
+}
+
+/*HuertoHogar*/
+.navbar.navbar-expand-lg.navbar-light.bg-light .container .navbar-brand{
+    color: #2e7d32;
+    margin-left: 30%;
+}
+
+.cajita-presentacion{
+    background-color: #fff;
+    width: 90%;
+    margin: 5%;
+    height: 20em;
+    margin-top: -0.5em;
+    border-radius: 1%;
+    gap: 20px;
+    justify-content: space-between;
+
+}
+
+.cajita-presentacion .bienvenida{
+    justify-content: space-between;
+    flex: 1;
+    text-align: justify;
+
+}
+.navbar.navbar-expand-lg.navbar-light.bg-light .container .mb-37{
+    border-radius: 50%;
+    max-width: 100px;
+    height: auto;
+    transform:  translate(20px);
+
+}
+
+.py-5 .titulo-principal{
+    margin-left: 1em;
+    text-align: center;
+}
+.fw-semibold.mb-3{
+    align-content: center;
+}
