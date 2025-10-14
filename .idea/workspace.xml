@@ -5,14 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7c69666f-912f-48c6-a793-a466d951f0b2" name="Changes" comment="Creacion de login e integracion de BD Firebase de Google">
-      <change afterPath="$PROJECT_DIR$/src/components/pages/LoginWrapper.jsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/context/UserContext.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/App.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/molecules/UserForm.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/molecules/UserForm.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/pages/PerfilCliente.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/PerfilCliente.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/services/firestoreService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/firestoreService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,9 +46,11 @@
   "keyToString": {
     "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Node.js.index.js.executor": "Debug",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "master",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
@@ -70,6 +65,19 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="HUERTO_HOGAR" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="HUERTO_HOGAR" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -88,6 +96,7 @@
       <workItem from="1760040222496" duration="494000" />
       <workItem from="1760040762270" duration="448000" />
       <workItem from="1760041230010" duration="4988000" />
+      <workItem from="1760472827240" duration="319000" />
     </task>
     <task id="LOCAL-00001" summary="Creacion de login e integracion de BD Firebase de Google">
       <option name="closed" value="true" />

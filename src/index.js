@@ -8,8 +8,10 @@ document.addEventListener("DOMContentLoaded", () =>{
   const fechaInput = document.getElementById("fecha");
   const nombreInput= document.getElementById("nombre");
   
-  if (!form) return console.error();("no se logró visualizar el documento.");
-
+  if (!form) {
+      console.error("no se logró visualizar el documento.");
+      return;
+  }
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     //mensaje.innerText = "";
