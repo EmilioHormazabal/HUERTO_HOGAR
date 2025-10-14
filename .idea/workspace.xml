@@ -46,7 +46,7 @@
   "keyToString": {
     "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Node.js.index.js.executor": "Debug",
+    "Node.js.index.js.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -96,7 +96,7 @@
       <workItem from="1760040222496" duration="494000" />
       <workItem from="1760040762270" duration="448000" />
       <workItem from="1760041230010" duration="4988000" />
-      <workItem from="1760472827240" duration="319000" />
+      <workItem from="1760472827240" duration="3680000" />
     </task>
     <task id="LOCAL-00001" summary="Creacion de login e integracion de BD Firebase de Google">
       <option name="closed" value="true" />
