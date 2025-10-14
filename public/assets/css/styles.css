@@ -96,10 +96,9 @@ body.bg-fondo {
 }
 
 .cajita-presentacion{
-    background-color: #fff;
-    width: 90%;
+    
     margin: 5%;
-    height: 20em;
+    
     margin-top: -0.5em;
     border-radius: 1%;
     gap: 20px;
@@ -128,3 +127,148 @@ body.bg-fondo {
 .fw-semibold.mb-3{
     align-content: center;
 }
+
+.parent {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+    background-color: #fff;
+    height: 30em;
+    margin: 10%;
+    margin-top: -1em;
+    }
+    .div1 { grid-area: 2 / 1 / 4 / 6; }
+    .div2 { grid-area: 2 / 1 / 4 / 4; }
+    .div3 { grid-area: 2 / 5 / 4 / 6; }
+    .div4 { grid-area: 4 / 1 / 6 / 6; }
+
+.div2 .presentacion.pagina{
+    margin-left: 5%;
+    color: #333333;
+    margin-top: -10%;
+}
+
+.div3 .personas_1{
+    border-radius: 5%;
+    width: 450px;
+    height: 400px;
+    margin-top: -15%;
+    margin-left: -10%;
+} 
+
+/* espinaca*/ 
+.div_card_1 { 
+    box-sizing: border-box;
+    width: 190px;
+    height: 290px;
+    background: #fff;
+    border: 1px solid white;
+    box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(6px);
+    border-radius: 17px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    font-weight: bolder;
+    color: #333333;
+    margin: 10%;
+  }
+  
+  .div_card_1:hover {
+    border: 1px solid black;
+    transform: scale(1.05);
+  }
+  
+  .div_card_1:active {
+    transform: scale(0.95) rotateZ(1.7deg);
+  }
+
+  .div_card_2 {
+    box-sizing: border-box;
+    width: 190px;
+    height: 290px;
+    background: #fff;
+    border: 1px solid white;
+    box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(6px);
+    border-radius: 17px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    font-weight: bolder;
+    color: #333333;
+    margin: 10%;
+    margin-left: -20%;
+  }
+  
+  .div_card_2:hover {
+    border: 1px solid black;
+    transform: scale(1.05);
+  }
+  
+  .div_card_2:active {
+    transform: scale(0.95) rotateZ(1.7deg);
+  }
+
+  .div_card_3 {
+    box-sizing: border-box;
+    width: 190px;
+    height: 290px;
+    background: #fff;
+    border: 1px solid white;
+    box-shadow: 12px 17px 51px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(6px);
+    border-radius: 17px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.5s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    font-weight: bolder;
+    color: #333333;
+    margin: 10%;
+    margin-left: -50%;
+  }
+  
+  .div_card_3:hover {
+    border: 1px solid black;
+    transform: scale(1.05);
+  }
+  
+  .div_card_3:active {
+    transform: scale(0.95) rotateZ(1.7deg);
+  }
+
+  .div_card_1 .espinacas{
+    width: 150px;
+    height: auto;
+    border-radius: 5%;
+    margin-top: -60%;
+  }
+
+  .parent_cards {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+    
+    height: 20em;
+    margin: 5%;
+    border-radius: 1%;
+    margin-top: -5%
+    }
+    
+    .div_card { grid-area: 2 / 2 / 5 / 5; }
