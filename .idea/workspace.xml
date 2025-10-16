@@ -5,24 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7c69666f-912f-48c6-a793-a466d951f0b2" name="Changes" comment="Creacion de login e integracion de BD Firebase de Google">
-      <change afterPath="$PROJECT_DIR$/.idea/HUERTO_HOGAR.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/inicializacion.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/css/carrito.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/js/carrito.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/js/catalogo.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/js/checkout.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/js/compraExitosa.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/js/errorPago.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/page/checkout.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/page/compraExitosa.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/public/assets/page/errorPago.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/components/pages/Catalogo.jsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/components/pages/Checkout.jsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/components/pages/CompraExitosa.jsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/components/pages/ErrorPago.jsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/assets/js/saludo.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/spec/support/jasmine.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/karma.conf.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/webpack.config.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/inicializacion.txt" beforeDir="false" afterPath="$PROJECT_DIR$/inicializacion.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/js/carrito.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/carrito.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/js/checkout.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/checkout.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/js/compraExitosa.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/compraExitosa.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/js/errorPago.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/errorPago.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/routes/RouterConfig.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/RouterConfig.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -116,7 +108,7 @@
       <workItem from="1760502547618" duration="1720000" />
       <workItem from="1760577472016" duration="2226000" />
       <workItem from="1760644941308" duration="2404000" />
-      <workItem from="1760647396092" duration="374000" />
+      <workItem from="1760647396092" duration="4154000" />
     </task>
     <task id="LOCAL-00001" summary="Creacion de login e integracion de BD Firebase de Google">
       <option name="closed" value="true" />

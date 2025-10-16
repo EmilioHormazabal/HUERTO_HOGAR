@@ -1,0 +1,16 @@
+{
+  "spec_dirs": "src",
+    "spec_file": [
+      "**/*.test.js",
+      "**/*.spec.jsx",
+      "**/*.test.ts",
+      "**/*.spec.tsx"
+      ],
+  "helpers": [
+    "../spec/helpers/**/*.js"
+  ],
+  "env": {
+    "stopOnSpecFailure": false,
+    "random": true
+  }
+}
