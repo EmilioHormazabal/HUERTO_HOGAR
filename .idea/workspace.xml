@@ -6,6 +6,23 @@
   <component name="ChangeListManager">
     <list default="true" id="7c69666f-912f-48c6-a793-a466d951f0b2" name="Changes" comment="Creacion de login e integracion de BD Firebase de Google">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/firebase.json" beforeDir="false" afterPath="$PROJECT_DIR$/firebase.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/Logo_Huerto_Hogar.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/Logo_Huerto_Hogar.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/bloq.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/bloq.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/equipo1.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/equipo1.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/equipo2.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/equipo2.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/equipo3.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/equipo3.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/espinacasFrexcas.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/espinacasFrexcas.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/leche.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/leche.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/manzanas-fuji.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/manzanas-fuji.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/miel.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/miel.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/naranjas-valencia.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/naranjas-valencia.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/ojo.png" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/ojo.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/papel-textura.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/papel-textura.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/pimientos.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/pimientos.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/platanos-cavendish.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/platanos-cavendish.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/quinoa.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/quinoa.jpg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/images/zanahoriasOrganicas.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/image/zanahoriasOrganicas.jpg" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,6 +37,11 @@
     </option>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -31,9 +53,12 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/EmilioHormazabal/HUERTO_HOGAR.git&quot;,
-    &quot;accountId&quot;: &quot;0b59168a-e3b1-4a06-ac23-e15f9aee5932&quot;
+    &quot;accountId&quot;: &quot;44863c70-35c8-4028-b2a9-bbf830980317&quot;
   }
 }</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5
 }</component>
@@ -42,42 +67,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Node.js.index.js.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "master",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Duoc/Documents/GitHub/HUERTO_HOGAR",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Node.js.index.js.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Duoc/Documents/GitHub/HUERTO_HOGAR&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;settings.qodana&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
-  <component name="RunManager">
-    <configuration default="true" type="JetRunConfigurationType">
-      <module name="HUERTO_HOGAR" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
-      <module name="HUERTO_HOGAR" />
-      <option name="filePath" />
-      <method v="2" />
-    </configuration>
-  </component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -97,6 +109,10 @@
       <workItem from="1760040762270" duration="448000" />
       <workItem from="1760041230010" duration="4988000" />
       <workItem from="1760472827240" duration="3680000" />
+      <workItem from="1760499884137" duration="710000" />
+      <workItem from="1760500804549" duration="616000" />
+      <workItem from="1760502547618" duration="1720000" />
+      <workItem from="1760577472016" duration="2226000" />
     </task>
     <task id="LOCAL-00001" summary="Creacion de login e integracion de BD Firebase de Google">
       <option name="closed" value="true" />
@@ -146,5 +162,9 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Creacion de login e integracion de BD Firebase de Google" />
     <option name="LAST_COMMIT_MESSAGE" value="Creacion de login e integracion de BD Firebase de Google" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

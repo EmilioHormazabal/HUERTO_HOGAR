@@ -56,7 +56,7 @@ button:focus, input[type="checkbox"]:focus, input[type="radio"]:focus {
 }
 body.bg-fondo {
     background: linear-gradient(135deg, #e8f5e9cc 0%, #fffde7cc 100%),
-    url('../images/papel-textura.jpg') no-repeat center center fixed;
+    url('../image/papel-textura.jpg') no-repeat center center fixed;
     background-size: cover;
     background-blend-mode: lighten;
 }
