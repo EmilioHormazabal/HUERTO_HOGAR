@@ -81,21 +81,21 @@ body.bg-fondo {
 
 /*Barra de productos, categorias...*/
 
-.navbar.navbar-expand-lg.navbar-light.bg-light{
+.col-.col-s-12 .navbar.navbar-expand-lg.navbar-light.bg-light{
     margin-left: -60%;
 }
-.navbar.navbar-expand-lg.navbar-light.bg-light .collapse.navbar-collapse{
+.col-.col-s-12 .navbar.navbar-expand-lg.navbar-light.bg-light .collapse.navbar-collapse{
     color: #2e7d32;
     margin-right: 90%;
 }
 
 /*HuertoHogar*/
-.navbar.navbar-expand-lg.navbar-light.bg-light .container .navbar-brand{
+.col-.col-s-12 .navbar.navbar-expand-lg.navbar-light.bg-light .container .navbar-brand{
     color: #2e7d32;
     margin-left: 30%;
 }
 
-.cajita-presentacion{
+.col-.col-s-12 .cajita-presentacion{
     
     margin: 5%;
     
@@ -106,13 +106,13 @@ body.bg-fondo {
 
 }
 
-.cajita-presentacion .bienvenida{
+.col-.col-s-12 .cajita-presentacion .bienvenida{
     justify-content: space-between;
     flex: 1;
     text-align: justify;
 
 }
-.navbar.navbar-expand-lg.navbar-light.bg-light .container .mb-37{
+.col-.col-s-12 .navbar.navbar-expand-lg.navbar-light.bg-light .container .mb-37{
     border-radius: 50%;
     max-width: 100px;
     height: auto;
@@ -120,15 +120,15 @@ body.bg-fondo {
 
 }
 
-.py-5 .titulo-principal{
+.col-.col-s-12 .py-5 .titulo-principal{
     margin-left: 1em;
     text-align: center;
 }
-.fw-semibold.mb-3{
+.col-.col-s-12 .fw-semibold.mb-3{
     align-content: center;
 }
 
-.parent {
+.col-.col-s-12 .parent {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     grid-template-rows: repeat(5, 1fr);
@@ -144,22 +144,22 @@ body.bg-fondo {
     .div3 { grid-area: 2 / 5 / 4 / 6; }
     .div4 { grid-area: 4 / 1 / 6 / 6; }
 
-.div2 .presentacion.pagina{
+.col-.col-s-12 .div2 .presentacion.pagina{
     margin-left: 5%;
     color: #333333;
     margin-top: -10%;
 }
 
-.div3 .personas_1{
+.col-.col-s-12 .div3 .personas_1{
     border-radius: 5%;
-    width: 450px;
-    height: 400px;
-    margin-top: -15%;
-    margin-left: -10%;
-} 
+    margin-top: -30%;
+    margin-left: -101%;
+    max-width: 200%;
+    height: auto;
+}
 
-/* espinaca*/ 
-.div_card_1 { 
+/* espinaca*/
+.col-.col-s-12 .div_card_1 {
     box-sizing: border-box;
     width: 190px;
     height: 290px;
@@ -178,18 +178,18 @@ body.bg-fondo {
     font-weight: bolder;
     color: #333333;
     margin: 10%;
-  }
-  
-  .div_card_1:hover {
+}
+
+.div_card_1:hover {
     border: 1px solid black;
     transform: scale(1.05);
-  }
-  
-  .div_card_1:active {
-    transform: scale(0.95) rotateZ(1.7deg);
-  }
+}
 
-  .div_card_2 {
+.div_card_1:active {
+    transform: scale(0.95) rotateZ(1.7deg);
+}
+
+.col-.col-s-12 .div_card_2 {
     box-sizing: border-box;
     width: 190px;
     height: 290px;
@@ -209,18 +209,18 @@ body.bg-fondo {
     color: #333333;
     margin: 10%;
     margin-left: -20%;
-  }
-  
-  .div_card_2:hover {
+}
+
+.div_card_2:hover {
     border: 1px solid black;
     transform: scale(1.05);
-  }
-  
-  .div_card_2:active {
-    transform: scale(0.95) rotateZ(1.7deg);
-  }
+}
 
-  .div_card_3 {
+.div_card_2:active {
+    transform: scale(0.95) rotateZ(1.7deg);
+}
+
+.col-.col-s-12 .div_card_3 {
     box-sizing: border-box;
     width: 190px;
     height: 290px;
@@ -240,25 +240,25 @@ body.bg-fondo {
     color: #333333;
     margin: 10%;
     margin-left: -50%;
-  }
-  
-  .div_card_3:hover {
+}
+
+.div_card_3:hover {
     border: 1px solid black;
     transform: scale(1.05);
-  }
-  
-  .div_card_3:active {
-    transform: scale(0.95) rotateZ(1.7deg);
-  }
+}
 
-  .div_card_1 .espinacas{
+.div_card_3:active {
+    transform: scale(0.95) rotateZ(1.7deg);
+}
+
+.div_card_1 .espinacas{
     width: 150px;
     height: auto;
     border-radius: 5%;
     margin-top: -60%;
-  }
+}
 
-  .parent_cards {
+.col-.col-s-12 .parent_cards {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     grid-template-rows: repeat(5, 1fr);
@@ -272,3 +272,31 @@ body.bg-fondo {
     }
     
     .div_card { grid-area: 2 / 2 / 5 / 5; }
+
+    /* --- Estilos base y mejoras --- */
+* {
+    box-sizing: border-box; /* Aplica un mejor modelo de caja a todos los elementos */
+}
+
+  /* --- Estilos para móviles (por defecto) --- */
+[class*="col-"] {
+    width: 100%;
+    float: left; /* Permite que se alineen en pantallas más grandes */
+    padding: 15px; /* Un poco de espacio interno para que el contenido no se pegue */
+}
+
+  /* --- Estilos para tabletas y más grandes --- */
+@media only screen and (min-width: 600px) {
+    .col-s-1 {width: 8.33%;}
+    .col-s-2 {width: 16.66%;}
+    .col-s-3 {width: 25%;}
+    .col-s-4 {width: 33.33%;}
+    .col-s-5 {width: 41.66%;}
+    .col-s-6 {width: 50%;}
+    .col-s-7 {width: 58.33%;}
+    .col-s-8 {width: 66.66%;}
+    .col-s-9 {width: 75%;}
+    .col-s-10 {width: 83.33%;}
+    .col-s-11 {width: 91.66%;}
+    .col-s-12 {width: 100%;}
+}
