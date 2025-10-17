@@ -1,5 +1,5 @@
-const Button = ([children, ...props]) => (
-    <Button {...props} className="btn btn-primary">{children}</Button>
+const Button = ({ children, ...props }) => (
+    <button {...props}>{children}</button>
 );
 
 export default Button;

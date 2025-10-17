@@ -1,7 +1,7 @@
 // Configuración de Firebase
 const firebaseConfig = {
     apiKey: "AIzaSyBBT7jka7a-7v3vY19BlSajamiedLrBTN0",
-    authDomain: "tiendanombretienda.firebaseapp.com",
+    authDomain: "https://tiendahuertohogar-3e504.firebaseapp.com/",
     projectId: "tiendanombretienda",
 };
 
@@ -99,7 +99,7 @@ function renderizarProductosCheckout() {
                 <td colspan="5" class="carrito-vacio">
                     <div class="icono">🛒</div>
                     <h3>No hay productos en el carrito</h3>
-                    <a href="carrito.html" class="btn-ir-catalogo">Volver al Carrito</a>
+                    <a href="../page/carrito.html" class="btn-ir-catalogo">Volver al Carrito</a>
                 </td>
             </tr>
         `;

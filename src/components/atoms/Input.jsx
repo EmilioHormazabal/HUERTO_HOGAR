@@ -1,7 +1,7 @@
-const Input = ([label, ...props]) => (
+const Input = ({ label, ...props}) => (
     <div>
         <label>{label}</label>
-        <input {...props} className="form-control"/>
+        <input {...props} />
     </div>
 );
 

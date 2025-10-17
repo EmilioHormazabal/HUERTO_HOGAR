@@ -1,6 +1,6 @@
 <h1 id="Bienvenido"></h1>
 
-<script>
+<script src="../js/saludo.js">
     const parametros = new URLSearchParams(window.location.search);
     const nombreUsuario = parametros.get("nombreUsuario");
     document.getElementById("Bienvenido").innerText = nombreUsuario ? `Bienvenido, ${nombreUsuario}!` : "Bienvenido!";

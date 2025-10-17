@@ -5,17 +5,22 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7c69666f-912f-48c6-a793-a466d951f0b2" name="Changes" comment="Creacion de login e integracion de BD Firebase de Google">
-      <change afterPath="$PROJECT_DIR$/public/assets/js/saludo.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/spec/support/jasmine.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/karma.conf.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/webpack.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/HUERTO_HOGAR.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/HUERTO_HOGAR.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/inicializacion.txt" beforeDir="false" afterPath="$PROJECT_DIR$/inicializacion.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/js/carrito.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/carrito.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/css/carrito.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/css/carrito.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/js/catalogo.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/catalogo.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/public/assets/js/checkout.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/checkout.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/js/compraExitosa.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/compraExitosa.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/js/errorPago.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/errorPago.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/routes/RouterConfig.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/routes/RouterConfig.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/page/checkout.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/page/checkout.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/page/compraExitosa.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/page/compraExitosa.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/page/errorPago.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/page/errorPago.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/page/perfilAdmin.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/page/perfilAdmin.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/page/perfilCliente.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/page/perfilCliente.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/atoms/Button.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/atoms/Button.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/atoms/Input.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/atoms/Input.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/molecules/UserForm.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/molecules/UserForm.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,11 +51,11 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/EmilioHormazabal/HUERTO_HOGAR.git&quot;,
-    &quot;accountId&quot;: &quot;44863c70-35c8-4028-b2a9-bbf830980317&quot;
+    &quot;accountId&quot;: &quot;6ea55303-95bf-46cc-a56b-5fa4d43d06da&quot;
   }
 }</component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="ProjectErrors" />
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5
@@ -60,30 +65,42 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Node.js.index.js.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Duoc/Documents/GitHub/HUERTO_HOGAR&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Node.js.UserForm.jsx.executor": "Run",
+    "Node.js.index.js.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "disable.download.node.interpreter.editor.notification": "true",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Duoc/Documents/GitHub/HUERTO_HOGAR",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_interpreter_path": "C:/Users/Duoc/AppData/Roaming/JetBrains/IntelliJIdea2025.2/node/versions/24.10.0/node",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "settings.nodejs",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "C:\\Users\\Duoc\\AppData\\Roaming\\JetBrains\\IntelliJIdea2025.2\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
+  <component name="RunManager">
+    <configuration name="UserForm.jsx" type="NodeJSConfigurationType" path-to-node="$APPLICATION_CONFIG_DIR$/node/versions/23.11.1/node" nameIsGenerated="true" path-to-js-file="UserForm.jsx" working-dir="$PROJECT_DIR$/src/components/molecules">
+      <EXTENSION ID="com.intellij.lang.javascript.buildTools.npm.rc.StartBrowserRunConfigurationExtension">
+        <browser name="98ca6316-2f89-46d9-a9e5-fa9e2b0625b3" />
+      </EXTENSION>
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -109,6 +126,8 @@
       <workItem from="1760577472016" duration="2226000" />
       <workItem from="1760644941308" duration="2404000" />
       <workItem from="1760647396092" duration="4154000" />
+      <workItem from="1760655890246" duration="1283000" />
+      <workItem from="1760657215702" duration="4026000" />
     </task>
     <task id="LOCAL-00001" summary="Creacion de login e integracion de BD Firebase de Google">
       <option name="closed" value="true" />
