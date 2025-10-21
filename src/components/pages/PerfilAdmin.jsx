@@ -1,10 +1,15 @@
-import { useLocation } from "react-router-dom";
-
-function useQuery() { return new URLSearchParams(useLocation().search);}
+import React, { useContext } from "react";
+import { UserContext } from "../../contexts/UserContext";
 
 const PerfilAdmin = () => {
-    const q = useQuery();
-    return <h2>Perfíl Administrador - Bienvenido {q.get("nombre")}</h2>
+    const { user } = useContext(UserContext); // Accedemos al usuario desde el contexto
+
+    return (
+        <div>
+            <h2>Perfil Administrador</h2>
+            <p>Bienvenido, {user?.nombre || "Administrador"}!</p>
+        </div>
+    );
 };
 
 export default PerfilAdmin;

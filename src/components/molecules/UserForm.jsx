@@ -8,13 +8,13 @@ const UserForm = () => {
     const [form, setForm] = useState({run: "", nombre: "", correo: "", clave: "", fecha: ""});
     const [msg, setMsg] = useState("");
 
-    const handleChange = e => {
+    const handleChange = (e) => {
 
     setForm({...form, [e.target.id]: e.target.value});
     setMsg("");
     };
 
-    const handleSubmit = async e => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const {run, nombre, correo, clave, fecha} = form;
 
@@ -32,9 +32,6 @@ const UserForm = () => {
             setMsg("Error al guardar usuario en Firebase");
         }
     };
-
-
-
 
     return (
         <form onSubmit={handleSubmit}>

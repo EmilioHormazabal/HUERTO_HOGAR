@@ -6,7 +6,7 @@ function validarCorreo(correo) {
 
 // Validar run chileno (formato simple)
 function validarRun(run) {
-    const regex = /^[0-9]{7,8}-[0-9Kk]$/;
+    const regex = /^[0-9]{8}[0-9K]$/;
     return regex.test(run);
 }
 
@@ -15,9 +15,10 @@ function validarMayoriaEdad(fecha) {
     const hoy = new Date();
     const fechaNacimiento = new Date(fecha);
     let edad = hoy.getFullYear() - fechaNacimiento.getFullYear();
-    const mes = hoy.getMonth() - fechaNacimiento.getMonth();
+    const mes  = hoy.getMonth() - fechaNacimiento.getMonth();
+
     if (mes < 0 || (mes === 0 && hoy.getDate() < fechaNacimiento.getDate())) {
-        edad--;
+        edad --;
     }
     return edad >= 18;
 }
@@ -40,38 +41,38 @@ function validarConfirmacion(password, confirmar) {
 
 // Validación completa para registro
 function validarRegistro({nombre, correo, password, confirmar}) {
-    let errores = {};
+    let erroresRegistroJs = {};
     if (!validarNombre(nombre)) {
-        errores.nombre = "Nombre inválido (solo letras, mínimo 2 caracteres)";
+        erroresRegistroJs.nombre = "Nombre inválido (solo letras, mínimo 2 caracteres)";
     }
     if (!validarCorreo(correo)) {
-        errores.correo = "Correo inválido o dominio no permitido";
+        erroresRegistroJs .correo = "Correo inválido o dominio no permitido";
     }
     if (!validarPassword(password)) {
-        errores.password = "La contraseña debe tener al menos 6 caracteres";
+        erroresRegistroJs .password = "La contraseña debe tener al menos 6 caracteres";
     }
     if (!validarConfirmacion(password, confirmar)) {
-        errores.confirmar = "Las contraseñas no coinciden";
+        erroresRegistroJs .confirmar = "Las contraseñas no coinciden";
     }
-    return errores;
+    return erroresRegistroJs;
 }
 
 // Validación completa para formulario con run y fecha
 function validarUsuario({run, nombre, correo, fecha}) {
-    let errores = {};
+    let erroresUsuarioJs = {};
     if (!validarRun(run)) {
-        errores.run = "RUN inválido (ej: 12345678-9)";
+        erroresUsuarioJs .run = "RUN inválido (ej: 12345678-9)";
     }
     if (!validarNombre(nombre)) {
-        errores.nombre = "Nombre inválido (solo letras, mínimo 2 caracteres)";
+        erroresUsuarioJs .nombre = "Nombre inválido (solo letras, mínimo 2 caracteres)";
     }
     if (!validarCorreo(correo)) {
-        errores.correo = "Correo inválido o dominio no permitido";
+        erroresUsuarioJs .correo = "Correo inválido o dominio no permitido";
     }
     if (!validarMayoriaEdad(fecha)) {
-        errores.fecha = "Debes ser mayor de 18 años";
+        erroresUsuarioJs .fecha = "Debes ser mayor de 18 años";
     }
-    return errores;
+    return erroresUsuarioJs;
 }
 
 // Integración con formularios (ejemplo, modular)
@@ -82,16 +83,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const fechaInput = document.getElementById("fecha");
     const mensaje = document.getElementById("mensaje");
 
+    //limpiar los input y mensajes flotante automaticamente
     [runInput, nombreInput, correoInput, fechaInput].forEach(input => {
-        if (input) {
-            input.addEventListener("input", () => {
-                input.setCustomValidity("");
-                if (mensaje) mensaje.innerText = "";
-            });
-        }
+        input.addEventListener("input", () => {
+            input.setCustomValidity("");
+            mensaje.innerText = "";
+        });
     });
 
-    const form = document.getElementById("formUsuario");
+    // Queda completarlo, hay que revisar ejemplo de la profesora "js/script.js"
+    const form = document.getElementById("UserForm").addEventListener("submit", fuction(e) {
+        e.preventDefault();
+
     if (form) {
         form.addEventListener("submit", (e) => {
             e.preventDefault();

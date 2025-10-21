@@ -1,6 +1,6 @@
 import './App.css';
 import RouterConfig from './routes/RouterConfig';
-import { UserProvider } from './context/UserContext';
+import { UserProvider } from './contexts/UserContext';
 
 function App() {
   return (

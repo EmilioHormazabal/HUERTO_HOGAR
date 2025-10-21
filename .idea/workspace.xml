@@ -8,19 +8,21 @@
       <change beforePath="$PROJECT_DIR$/.idea/HUERTO_HOGAR.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/HUERTO_HOGAR.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/css/carrito.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/css/carrito.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/js/catalogo.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/catalogo.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/js/checkout.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/checkout.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/page/checkout.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/page/checkout.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/page/compraExitosa.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/page/compraExitosa.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/page/errorPago.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/page/errorPago.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/page/perfilAdmin.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/page/perfilAdmin.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/page/perfilCliente.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/page/perfilCliente.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/atoms/Button.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/atoms/Button.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/atoms/Input.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/atoms/Input.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/js/validacion.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/validacion.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/App.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/molecules/UserForm.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/molecules/UserForm.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/pages/Carrito.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/Carrito.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/pages/Catalogo.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/Catalogo.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/pages/Checkout.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/Checkout.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/pages/CompraExitosa.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/CompraExitosa.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/pages/ErrorPago.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/ErrorPago.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/pages/Login.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/Home.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/pages/LoginWrapper.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/LoginWrapper.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/pages/PerfilAdmin.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/PerfilAdmin.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/pages/PerfilCliente.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/PerfilCliente.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/config/firebase.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/config/firebase.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/context/UserContext.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/contexts/UserContext.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/utils/validaciones.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/validaciones.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -85,7 +87,7 @@
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_interpreter_path": "C:/Users/Duoc/AppData/Roaming/JetBrains/IntelliJIdea2025.2/node/versions/24.10.0/node",
+    "nodejs_interpreter_path": "C:/Users/Duoc/AppData/Roaming/JetBrains/IntelliJIdea2025.2/node/versions/22.21.0/node",
     "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "settings.nodejs",
     "to.speed.mode.migration.done": "true",
@@ -128,6 +130,7 @@
       <workItem from="1760647396092" duration="4154000" />
       <workItem from="1760655890246" duration="1283000" />
       <workItem from="1760657215702" duration="4026000" />
+      <workItem from="1761079744469" duration="3569000" />
     </task>
     <task id="LOCAL-00001" summary="Creacion de login e integracion de BD Firebase de Google">
       <option name="closed" value="true" />
@@ -156,19 +159,7 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State>
-              <option name="FILTERS">
-                <map>
-                  <entry key="branch">
-                    <value>
-                      <list>
-                        <option value="master" />
-                      </list>
-                    </value>
-                  </entry>
-                </map>
-              </option>
-            </State>
+            <State />
           </value>
         </entry>
       </map>
@@ -176,7 +167,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Creacion de login e integracion de BD Firebase de Google" />
-    <option name="LAST_COMMIT_MESSAGE" value="Creacion de login e integracion de BD Firebase de Google" />
+    <MESSAGE value="dadasdsasd" />
+    <option name="LAST_COMMIT_MESSAGE" value="dadasdsasd" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

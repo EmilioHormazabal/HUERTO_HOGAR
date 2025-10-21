@@ -6,7 +6,7 @@ export function validarCorreo(correo) {
 
 // Validar run chileno (formato simple)
 export function validarRun(run) {
-    const regex = /^[0-9]{7,8}-[0-9Kk]$/;
+    const regex = /^[0-9]{8}[0-9K]$/;
     return regex.test(run);
 }
 
@@ -15,9 +15,10 @@ export function validarMayoriaEdad(fecha) {
     const hoy = new Date();
     const fechaNacimiento = new Date(fecha);
     let edad = hoy.getFullYear() - fechaNacimiento.getFullYear();
-    const mes = hoy.getMonth() - fechaNacimiento.getMonth();
+    const mes  = hoy.getMonth() - fechaNacimiento.getMonth();
+
     if (mes < 0 || (mes === 0 && hoy.getDate() < fechaNacimiento.getDate())) {
-        edad--;
+        edad --;
     }
     return edad >= 18;
 }
@@ -40,36 +41,36 @@ export function validarConfirmacion(password, confirmar) {
 
 // Validación completa para registro
 export function validarRegistro({nombre, correo, password, confirmar}) {
-    let errores = {};
+    let erroresRegistro = {};
     if (!validarNombre(nombre)) {
-        errores.nombre = "Nombre inválido (solo letras, mínimo 2 caracteres)";
+        erroresRegistro.nombre = "Nombre inválido (solo letras, mínimo 2 caracteres)";
     }
     if (!validarCorreo(correo)) {
-        errores.correo = "Correo inválido o dominio no permitido";
+        erroresRegistro.correo = "Correo inválido o dominio no permitido";
     }
     if (!validarPassword(password)) {
-        errores.password = "La contraseña debe tener al menos 6 caracteres";
+        erroresRegistro.password = "La contraseña debe tener al menos 6 caracteres";
     }
     if (!validarConfirmacion(password, confirmar)) {
-        errores.confirmar = "Las contraseñas no coinciden";
+        erroresRegistro.confirmar = "Las contraseñas no coinciden";
     }
-    return errores;
+    return erroresRegistro;
 }
 
 // Validación completa para formulario con run y fecha
 export function validarUsuario({run, nombre, correo, fecha}) {
-    let errores = {};
+    let erroresUsuario = {};
     if (!validarRun(run)) {
-        errores.run = "RUN inválido (ej: 12345678-9)";
+        erroresUsuario .run = "RUN inválido (ej: 12345678-9)";
     }
     if (!validarNombre(nombre)) {
-        errores.nombre = "Nombre inválido (solo letras, mínimo 2 caracteres)";
+        erroresUsuario .nombre = "Nombre inválido (solo letras, mínimo 2 caracteres)";
     }
     if (!validarCorreo(correo)) {
-        errores.correo = "Correo inválido o dominio no permitido";
+        erroresUsuario .correo = "Correo inválido o dominio no permitido";
     }
     if (!validarMayoriaEdad(fecha)) {
-        errores.fecha = "Debes ser mayor de 18 años";
+        erroresUsuario .fecha = "Debes ser mayor de 18 años";
     }
-    return errores;
+    return erroresUsuario;
 }

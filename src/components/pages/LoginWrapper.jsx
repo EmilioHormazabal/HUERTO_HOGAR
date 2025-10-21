@@ -1,5 +1,5 @@
 import { useContext, useEffect } from "react";
-import { UserContext } from "../../context/UserContext";
+import { UserContext } from "../../contexts/UserContext";
 import { useHistory } from "react-router-dom";
 // Componente que revisa si hay usuario logueado en localStorage y actualiza el contexto
 const LoginWrapper = () => {
