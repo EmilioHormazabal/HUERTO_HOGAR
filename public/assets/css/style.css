@@ -3,25 +3,25 @@
 /* Botón verde: mayor contraste y foco visible */
 .btn-verde {
     background: var(--color-verde);
-    color: black;
+    color: #fff;
     border: none;
     transition: background 0.2s, box-shadow 0.2s;
-    outline: #ff03d5;
+    outline: none;
     box-shadow: none;
 }
 .btn-verde:hover, .btn-verde:focus {
     background: var(--color-verde-oscuro);
-    color: black;
-    outline: 2px solid greenyellow;
+    color: #fff;
+    outline: 2px solid #ffd600;
     outline-offset: 2px;
-    box-shadow: 0 0 0 3px greenyellow;
+    box-shadow: 0 0 0 3px #ffd60055;
 }
 
 /* Inputs y selects: foco visible y mayor contraste */
 .form-control:focus, .form-select:focus, textarea:focus {
     border-color: var(--color-verde-oscuro);
-    box-shadow: 0 0 0 3px;
-    outline: 2px solid;
+    box-shadow: 0 0 0 3px #ffd60055;
+    outline: 2px solid #ffd600;
     outline-offset: 1px;
 }
 
@@ -34,7 +34,7 @@ a, .nav-link {
 a:hover, a:focus, .nav-link:hover, .nav-link:focus {
     color: var(--color-marron);
     text-decoration: underline;
-    outline: 2px solid #ff03d5;
+    outline: 2px solid #ffd600;
     outline-offset: 2px;
 }
 
@@ -50,7 +50,7 @@ a:hover, a:focus, .nav-link:hover, .nav-link:focus {
 
 /* Mejor foco para elementos interactivos */
 button:focus, input[type="checkbox"]:focus, input[type="radio"]:focus {
-    outline: 2px solid #ff03d5;
+    outline: 2px solid #ffd600;
     outline-offset: 2px;
     box-shadow: 0 0 0 3px #ffd60055;
 }
@@ -67,8 +67,6 @@ body.bg-fondo {
     border-radius: 10px;
     padding: 10px;
     width: 100%;
-    color: white;
-    height: 55px;
 }
 .icon {
     height: 20px;
@@ -77,12 +75,4 @@ body.bg-fondo {
 }
 .contenedor-input {
     width: 100%;
-}
-.card-img-top {
-    height: 100%;
-}
-.registro-pass {
-    padding-right: 100px;
-    width: 100%;
-    height: 100%;
 }
