@@ -6,23 +6,16 @@
   <component name="ChangeListManager">
     <list default="true" id="7c69666f-912f-48c6-a793-a466d951f0b2" name="Changes" comment="Creacion de login e integracion de BD Firebase de Google">
       <change beforePath="$PROJECT_DIR$/.idea/HUERTO_HOGAR.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/HUERTO_HOGAR.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/assets/js/validacion.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/js/validacion.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/App.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/molecules/UserForm.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/molecules/UserForm.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/assets/page/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/public/assets/page/login.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/pages/Carrito.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/Carrito.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/pages/Catalogo.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/Catalogo.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/pages/Checkout.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/Checkout.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/pages/CompraExitosa.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/CompraExitosa.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/pages/ErrorPago.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/ErrorPago.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/pages/Login.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/Home.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/pages/LoginWrapper.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/LoginWrapper.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/components/pages/PerfilAdmin.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/PerfilAdmin.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/components/pages/PerfilCliente.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/pages/PerfilCliente.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/config/firebase.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/config/firebase.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/context/UserContext.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/contexts/UserContext.jsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/utils/validaciones.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/validaciones.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/services/firestoreService.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/services/firestoreService.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,12 +43,12 @@
     &quot;assignee&quot;: &quot;EmilioHormazabal&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/EmilioHormazabal/HUERTO_HOGAR.git&quot;,
-    &quot;accountId&quot;: &quot;6ea55303-95bf-46cc-a56b-5fa4d43d06da&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/EmilioHormazabal/HUERTO_HOGAR.git",
+    "accountId": "72696886-ba6f-4a75-8f0d-bb60f97bffea"
   }
-}</component>
+}]]></component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -67,34 +60,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Node.js.UserForm.jsx.executor": "Run",
-    "Node.js.index.js.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "disable.download.node.interpreter.editor.notification": "true",
-    "git-widget-placeholder": "master",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Duoc/Documents/GitHub/HUERTO_HOGAR",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_interpreter_path": "C:/Users/Duoc/AppData/Roaming/JetBrains/IntelliJIdea2025.2/node/versions/22.21.0/node",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "settings.nodejs",
-    "to.speed.mode.migration.done": "true",
-    "ts.external.directory.path": "C:\\Users\\Duoc\\AppData\\Roaming\\JetBrains\\IntelliJIdea2025.2\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Node.js.UserForm.jsx.executor&quot;: &quot;Run&quot;,
+    &quot;Node.js.index.js.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;disable.download.node.interpreter.editor.notification&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Duoc/Documents/GitHub/HUERTO_HOGAR&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_interpreter_path&quot;: &quot;C:/Users/Duoc/AppData/Roaming/JetBrains/IntelliJIdea2025.2/node/versions/22.21.0/node&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;settings.nodejs&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\Duoc\\AppData\\Roaming\\JetBrains\\IntelliJIdea2025.2\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="UserForm.jsx" type="NodeJSConfigurationType" path-to-node="$APPLICATION_CONFIG_DIR$/node/versions/23.11.1/node" nameIsGenerated="true" path-to-js-file="UserForm.jsx" working-dir="$PROJECT_DIR$/src/components/molecules">
       <EXTENSION ID="com.intellij.lang.javascript.buildTools.npm.rc.StartBrowserRunConfigurationExtension">

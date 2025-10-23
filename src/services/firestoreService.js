@@ -4,13 +4,13 @@ import { collection, addDoc} from "firebase/firestore";
 export async function addUser(user){
     try {
         const docRef = await addDoc(collection(db, "usuario"), {
-            ...user,
+            ...user, // usuario = { nombre, correo, clave, fecha}
             createAt: new Date(),
         });
         console.log("Usuario registrado con ID:", docRef.id);
         return docRef;
     } catch (error) {
         console.log("Error al registrar usuario: ",error);
-        throw error;
+        throw error; // Propagar el error para mantenerlo en el frontend
     }
 }

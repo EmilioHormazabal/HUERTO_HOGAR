@@ -1,6 +1,8 @@
-import { getAnalytics } from "firebase/analytics";
 import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
 import { getFirestore } from "firebase/firestore";
+
+import { getAuth } from "firebase/auth"; // Importar auth
 
 const firebaseConfig = {
     apiKey: "AIzaSyD8yim_T-ST42Hb8bmT8lnJ4rA0oWFFvXA",

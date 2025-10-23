@@ -1,17 +1,15 @@
-import { useLocation } from "react-router-dom";
-import { useContext } from "react";
+import React, { useContext } from "react";
 import { UserContext } from "../../contexts/UserContext";
-function useQuery() { return new URLSearchParams(useLocation().search);}
 
 const PerfilCliente = () => {
-    const { user } = useContext(UserContext);
+    const { user } = useContext(UserContext); // Accedemos al usuario desde el contexto
 
     return (
         <div>
             <h2>Perfíl cliente </h2>
-            <h2>Bienvenido, {user?.nombre || "cliente"}</h2>
+            <p>Bienvenido, {user?.nombre || "cliente"}!</p>
         </div>
-    )
+    );
 };
 
 export default PerfilCliente;
