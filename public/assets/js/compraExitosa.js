@@ -15,8 +15,8 @@ function inicializarPaginaExito() {
 
     if (!ultimaCompra && !ordenParam) {
         // Redirigir al carrito si no hay datos de compra
-        window.location.href = 'carrito.html';
-        return;
+        //window.location.href = 'carrito.html';
+        //return;
     }
 
     // Mostrar datos de la compra

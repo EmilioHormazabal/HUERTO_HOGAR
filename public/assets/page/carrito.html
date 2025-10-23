@@ -132,21 +132,10 @@
     }
 
     function confirmarPedido() {
-        const inputFecha = document.getElementById("fechaEntrega");
-        if (inputFecha && !inputFecha.value) {
-            inputFecha.classList.add("is-invalid");
-            inputFecha.focus();
-            return;
+
+            console.log("Pedido procesado con éxito.");
+            window.location.href = 'compraExitosa.html'; 
         }
-        fechaEntrega = inputFecha ? inputFecha.value : "";
-        estadoActual = 0;
-        generarCodigoSeguimiento();
-        mostrarEstadoPedido();
-        mostrarAccionesPedido();
-        mostrarBoleta();
-        mostrarCodigoSeguimiento();
-        mostrarSeleccionFecha();
-    }
 
     function generarCodigoSeguimiento() {
         codigoSeguimiento = "HH" + Math.floor(Math.random() * 1000000).toString().padStart(6, "0");
