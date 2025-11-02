@@ -1,7 +1,86 @@
-<h1 id="Bienvenido"></h1>
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="description"
+            content="HuertoHogar: Planilla de ayuda para administradores."/>
+        <title>Huerto Hogar - Del campo a tu hogar</title>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap"rel="stylesheet"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"crossorigin="anonymous"/>
+        <link rel="stylesheet" href="../css/perfilAdmin.css"/>
+    </head>
+    <body>
+        <main>
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="container">
+                    <a class="navbar-brand" href="#">HuertoHogar</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                            aria-controls="navMenu"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navMenu">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item"><a class="nav-link" href="assets/page/producto.html">Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#a">Órdenes</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#">Productos - Categorías</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#">Usuarios</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav><!--fin navegación -->
+            <div class="nav-falso">
+                HuertoHogar - Perfil de Administrador
+            </div>
+            <header>
+                <h1 class="titulo">Caja de herramientas</h1>
+            </header>
+            <!-- From Uiverse.io by HARIPRASAD-2003 --> 
+            <!-- para pc (aún sin uso) -->
+            <div class="input-c">
+                <button class="value">
+                    Profile
+                </button>
+                <button class="value">
+                    Account
+                </button>
+                <button class="value">
+                    Appearance
+                </button>
+                <button class="value">
+                    Accessibility
+                </button>
+                <button class="value">
+                    Notifications
+                </button>
+            </div>
 
-<script src="../js/saludo.js">
-    const parametros = new URLSearchParams(window.location.search);
-    const nombreUsuario = parametros.get("nombreUsuario");
-    document.getElementById("Bienvenido").innerText = nombreUsuario ? `Bienvenido, ${nombreUsuario}!` : "Bienvenido!";
-</script>
+            <section>
+                <div class="container-box">
+                    <div class="box">
+                        <h2>Gestión de Productos</h2>
+                        <p>Agregar, editar o eliminar productos del catálogo.</p>
+                    </div>
+                    <div class="box">
+                        <h2>Gestión de Órdenes</h2>
+                        <p>Ver y administrar las órdenes de los clientes.</p>
+                    </div>
+                    <div class="box">
+                        <h2>Gestión de Usuarios</h2>
+                        <p>Administrar cuentas de usuarios y permisos.</p>
+                    </div>
+                    <div class="box">
+                        <h2>Reportes y Análisis</h2>
+                        <p>Generar reportes sobre ventas y rendimiento.</p>
+                    </div>
+                </div>
+            </section>
+            <img src="../images/papel-textura.jpg" alt="Imagen de huerto" class="background-principal"/>
+        </main>
+        <footer class="text-center py-3 bg-fondo text-secondary">
+            <small>&copy; 2025 Huerto Hogar | <a href="#" class="text-success">Síguenos en redes sociales</a></small>
+    </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"crossorigin="anonymous"></script>
+    </body>
+</html>

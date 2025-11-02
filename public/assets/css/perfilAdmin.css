@@ -1,0 +1,210 @@
+.background-principal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.2; 
+}
+
+.navbar.navbar-expand-lg.navbar-light.bg-light{
+  background-color: #2e8b57 !important; /*Ayuda a aplicar el color correctamente.*/
+}
+.navbar.navbar-expand-lg.navbar-light.bg-light .container .navbar-brand, .nav-link{
+  color: #fff !important;
+}
+
+.titulo{
+  text-align: center;
+  color: #2e8b57;
+  margin-top: 20px;
+  margin-bottom: -10px;
+}
+
+.input-c {
+  display: none;
+}
+.nav-falso{
+  display: none;
+}
+
+.container-box{
+  display: block;
+  margin: auto;
+  margin-top: 20px;
+  width: 90%;
+  padding: 20px;
+  
+}
+
+.box:first-child {
+  background-color: #2b956c;
+  color: #85fbce;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.box:nth-child(2) {
+  background-color: #5d9dab;
+  color: #baf2ff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.box:nth-child(3) {
+  background-color: #5d7eab;
+  color: #bcd8ff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.box:nth-child(4) {
+  background-color: #745dab;
+  color: #d1beff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.box:not(:active):hover,
+  .box:focus {
+    color: #ffffff;
+  }
+
+  .box:first-child:focus,
+  .box:first-child:active {
+    background-color: #37796a;
+    color: #ffffff;
+    outline: none;
+  }
+
+  .box:nth-child(2):focus,
+  .box:nth-child(2):active {
+  background-color: #326772;
+    background-color: #326772;
+    color: #ffffff;
+    outline: none;
+  }
+
+  .box:nth-child(3):focus,
+  .box:nth-child(3):active {
+  background-color: #37537a;
+    background-color: #37537a;
+    color: #ffffff;
+    outline: none;
+  }
+
+  .box:nth-child(4):focus,
+  .box:nth-child(4):active {
+  background-color: #4a357a;
+    background-color: #4a357a;
+    color: #ffffff;
+    outline: none;
+  }
+
+
+  .box::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: -10px;
+    width: 5px;
+    height: 80%;
+    border-radius: 5px;
+    opacity: 0;
+  }
+  
+  .box:focus::before,
+  .box:active::before {
+    opacity: 1;
+  }
+
+
+
+@media (min-width: 720px) {
+  .navbar.navbar-expand-lg.navbar-light.bg-light{
+    display: none;
+  }
+
+  .container-box{
+    display: none;
+  }
+  
+  /*nav pc*/
+  .titulo{
+    display: none;
+  }
+  .nav-falso{/*Banner*/
+    display: block;
+    width: 100%;
+    height: 50px; 
+    background-color: #2e8b57;
+    color: #fff;
+    margin: 0%;
+    text-align: center;
+    margin-bottom: -2%;
+  }
+  /* From Uiverse.io by HARIPRASAD-2003 */ 
+  .input-c {
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    background-color: #2e8b57;
+    justify-content: center;
+    border-radius: 5px;
+    height: 350px;
+    color: #66ab5d;
+    gap: 15px;
+    margin-top: -2%;
+  }
+  
+  .value {
+    background-color: transparent;
+    border: none;
+    padding: 10px;
+    color: #125730;
+    display: flex;
+    position: relative;
+    gap: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  
+  .value:not(:active):hover,
+  .value:focus {
+    background-color: #096430;
+    color: #ffffff;
+  }
+  
+  .value:focus,
+  .value:active {
+    background-color: #2e8b57;
+    outline: none;
+  }
+  
+  .value::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: -10px;
+    width: 5px;
+    height: 80%;
+    background-color: #096430;
+    border-radius: 5px;
+    opacity: 0;
+  }
+  
+  .value:focus::before,
+  .value:active::before {
+    opacity: 1;
+  }
+  
+}
