@@ -1,0 +1,113 @@
+.algunos-productos {
+    margin-top: 40px;
+}
+
+.header h2 {
+    margin: 10%;
+    margin-top: 40px;
+    text-align: center;
+    border-radius: 10px;
+    color: #333333;
+    margin-bottom: 70px;
+}
+
+.header img{
+    max-width: 150px;
+    height: auto;
+    margin-top: 10px;
+    margin: 0;
+    border-radius: 100px;
+    margin-left: 45.7%;
+    margin-top: 20px;
+}
+
+.seccion-categoria h3 {
+    color: #389a1c;
+    font-size: 2rem; 
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.productos {
+    display: flex;
+    flex-flow: row wrap; 
+    justify-content: center;
+    
+}
+
+.productos .card {
+    background-color: #b6d2b7;
+    border-radius: 10px;
+    border: none;
+    background-size: cover;
+    padding: 20px;
+    margin: 10px;
+    width: 200px;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+}
+
+.productos .card img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.productos .card h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.productos .card p {
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    flex-grow: 1;
+    margin-bottom: 15px;
+}
+
+/* Botón de la tarjeta */
+.productos .card button {
+    width: 100%;
+    padding: 12px;
+    background: #29823d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.3s;
+    
+    margin-top: auto; 
+}
+
+.productos .card button:hover {
+    background: #136124;
+}
+
+/* Card individual de producto */
+.card {/*no voy a colocarlo de nuevo, ya me perdí*/
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.background-principal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.2; 
+}
