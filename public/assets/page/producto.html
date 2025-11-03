@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manzanas Fuji - HuertoHogar</title>
+    <link rel="stylesheet" href="../css/cataprod.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../../index.html">HuertoHogar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                    aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../page/nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../page/resenia.html">Reseña</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../page/catalogo.html">Catálogo</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ENCABEZADO -->
+    <header class="text-center py-5 bg-light">
+        <img src="../image/Logo_Huerto_Hogar.jpg" alt="Logo HuertoHogar" class="mb-3" style="max-width:150px; border-radius: 8px;">
+        <h2 class="fw-bold" style="font-family: 'Playfair Display', serif;">Manzanas Fuji</h2>
+        <p class="text-muted">Dulzura natural y frescura directa desde el huerto 🍎</p>
+    </header>
+
+    <!-- SECCIÓN PRINCIPAL DEL PRODUCTO -->
+    <main class="container my-5">
+        <div class="row align-items-center g-4">
+
+            <!-- Imagen del producto -->
+            <div class="col-md-6 text-center">
+                <img src="../image/manzanas-fuji.jpg" alt="Manzanas Fuji" class="img-fluid rounded shadow-sm" style="max-height: 400px;">
+            </div>
+
+            <!-- Detalles del producto -->
+            <div class="col-md-6">
+                <h3 class="fw-semibold mb-3" style="font-family: 'Montserrat', sans-serif;">Manzanas Fuji Orgánicas</h3>
+                <p class="text-secondary mb-3">
+                    Las <strong>Manzanas Fuji</strong> son conocidas por su sabor dulce y textura crujiente. 
+                    Cultivadas de manera orgánica, sin pesticidas ni fertilizantes químicos, son ideales para 
+                    consumir frescas, en jugos o postres saludables.
+                </p>
+
+                <ul class="list-unstyled mb-4">
+                    <li><strong>Origen:</strong> Huerto Local del Valle Central</li>
+                    <li><strong>Precio por kg:</strong> $1.000 CLP</li>
+                    <li><strong>Stock disponible:</strong> 370 kg</li>
+                    <li><strong>Certificación:</strong> Producción 100% orgánica</li>
+                </ul>
+
+                <div class="d-flex align-items-center mb-3">
+                    <label for="cantidad" class="me-2">Cantidad (kg):</label>
+                    <input type="number" id="cantidad" class="form-control" style="width: 100px;" min="1" value="1">
+                </div>
+
+                <button class="btn btn-success me-3 px-4">Agregar al carrito</button>
+                <a href="../page/catalogo.html" class="btn btn-outline-secondary">Volver al catálogo</a>
+            </div>
+        </div>
+
+        <!-- Descripción extendida -->
+        <section class="mt-5">
+            <h4 class="fw-bold mb-3">Descripción</h4>
+            <p class="text-secondary">
+                Las manzanas Fuji son una de las variedades más populares gracias a su sabor balanceado entre dulce y ácido.
+                Ideales para consumir al natural, preparar compotas, jugos o repostería. 
+                Su piel rosada y pulpa jugosa las convierten en una opción saludable y deliciosa para toda la familia.
+            </p>
+
+            <h5 class="fw-bold mt-4">Beneficios</h5>
+            <ul class="text-secondary">
+                <li>Altas en fibra y antioxidantes</li>
+                <li>Favorecen la digestión y la salud intestinal</li>
+                <li>Proveen energía natural</li>
+                <li>Perfectas para una dieta balanceada</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4 bg-light text-secondary mt-5">
+        <small>&copy; 2025 HuertoHogar | <a href="#" class="text-success text-decoration-none">Síguenos en redes sociales</a></small>
+    </footer>
+
+    <!-- 🔹 Fondo de papel (añadido correctamente, cubre header + main, sin mover nada) -->
+    <img src="../image/papel-textura.jpg" alt="bg-fondo" class="background-principal"/>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
