@@ -582,3 +582,12 @@ select option {
 .full-width {
     width: 100%;
 }
+.boton-pagar {
+    padding-left: 400px;
+    text-align: center;
+}
+
+.boton-pagar2 {
+    background-color: #218838;
+    border-radius: 0%;
+}
