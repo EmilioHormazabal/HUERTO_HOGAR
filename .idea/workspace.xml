@@ -5,6 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7c69666f-912f-48c6-a793-a466d951f0b2" name="Changes" comment="Creacion de login e integracion de BD Firebase de Google">
+      <change afterPath="$PROJECT_DIR$/public/assets/js/crud-functions.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/assets/js/crud-manager.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/assets/js/dashboard.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/components/organisms/DashboardAPI.jsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -16,6 +20,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="JavaScript File" />
+        <option value="JSX File" />
       </list>
     </option>
   </component>
@@ -33,12 +38,12 @@
     &quot;assignee&quot;: &quot;EmilioHormazabal&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/EmilioHormazabal/HUERTO_HOGAR.git",
-    "accountId": "2a215921-b35d-4ffc-b261-988813a5c403"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/EmilioHormazabal/HUERTO_HOGAR.git&quot;,
+    &quot;accountId&quot;: &quot;2a215921-b35d-4ffc-b261-988813a5c403&quot;
   }
-}]]></component>
+}</component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
@@ -62,7 +67,7 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "disable.download.node.interpreter.editor.notification": "true",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "feature/HORMAZABAL",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/Duoc/Documents/GitHub/HUERTO_HOGAR",
@@ -72,7 +77,7 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_interpreter_path": "C:/Users/Duoc/AppData/Roaming/JetBrains/IntelliJIdea2025.2/node/versions/22.21.0/node",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "vcs.Git",
+    "settings.editor.selected.configurable": "settings.sync",
     "to.speed.mode.migration.done": "true",
     "ts.external.directory.path": "C:\\Users\\Duoc\\AppData\\Roaming\\JetBrains\\IntelliJIdea2025.2\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
     "vue.rearranger.settings.migration": "true"
