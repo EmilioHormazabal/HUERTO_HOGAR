@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () =>{
   const claveInput = document.getElementById("clave");
   const fechaInput = document.getElementById("fecha");
   const nombreInput= document.getElementById("nombre");
-  
+
   if (!form) {
       console.error("no se logró visualizar el documento.");
       return;
@@ -29,3 +29,4 @@ document.addEventListener("DOMContentLoaded", () =>{
 
   })
 })
+

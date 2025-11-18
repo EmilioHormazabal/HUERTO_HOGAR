@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import './ErrorPago.css';
+import { useHistory } from 'react-router-dom';
+import '/assets/css/error.css';
 
 /**
  * Componente de Error en el Pago
@@ -8,24 +8,24 @@ import './ErrorPago.css';
  */
 const ErrorPago = () => {
     const [compra, setCompra] = useState(null);
-    const navigate = useNavigate();
+    const history = useHistory();
 
     useEffect(() => {
         const ultimaCompra = JSON.parse(localStorage.getItem('ultimaCompra'));
 
         if (!ultimaCompra) {
-            navigate('/carrito');
+            history.push('/carrito');
             return;
         }
 
         setCompra(ultimaCompra);
-    }, [navigate]);
+    }, [history]);
 
     /**
      * Redirige al checkout para reintentar el pago
      */
     const reintentarPago = () => {
-        navigate('/checkout');
+        history.push('/checkout');
     };
 
     if (!compra) {

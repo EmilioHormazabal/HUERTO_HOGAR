@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { db } from '../../services/firestoreService';
 import { collection, getDocs } from 'firebase/firestore';
-import { useNavigate } from 'react-router-dom';
-import './Carrito.css';
+import { useHistory } from 'react-router-dom';
+import '/assets/css/carrito.css';
 
 /**
  * Componente del Carrito de Compras
@@ -12,7 +12,7 @@ const Carrito = () => {
     const [carrito, setCarrito] = useState([]);
     const [productosOferta, setProductosOferta] = useState([]);
     const [cargando, setCargando] = useState(true);
-    const navigate = useNavigate();
+    const history = useHistory();
 
     // Cargar carrito desde localStorage al inicializar
     useEffect(() => {
@@ -121,7 +121,7 @@ const Carrito = () => {
             alert('Agrega productos al carrito antes de continuar');
             return;
         }
-        navigate('/checkout');
+        history.push('/checkout');
     };
 
     /**
@@ -221,7 +221,7 @@ const Carrito = () => {
                                     <p>Agrega algunos productos para continuar</p>
                                     <button
                                         className="btn-ir-catalogo"
-                                        onClick={() => navigate('/catalogo')}
+                                        onClick={() => history.push('/catalogo')}
                                     >
                                         Ir al Catálogo
                                     </button>

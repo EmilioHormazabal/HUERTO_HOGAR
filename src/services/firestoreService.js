@@ -14,3 +14,5 @@ export async function addUser(user){
         throw error; // Propagar el error para mantenerlo en el frontend
     }
 }
+
+export { db };

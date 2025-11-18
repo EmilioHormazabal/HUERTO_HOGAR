@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { db } from '../../services/firestoreService';
 import { collection, addDoc, updateDoc, doc } from 'firebase/firestore';
-import { useNavigate } from 'react-router-dom';
-import './Checkout.css';
+import { useHistory } from 'react-router-dom';
+import '/assets/css/checkout.css';
 
 /**
  * Componente de Checkout - Procesamiento de compra
@@ -24,7 +24,7 @@ const Checkout = () => {
         }
     });
     const [procesando, setProcesando] = useState(false);
-    const navigate = useNavigate();
+    const history = useHistory();
 
     // Cargar carrito desde localStorage
     useEffect(() => {
@@ -32,9 +32,9 @@ const Checkout = () => {
         setCarrito(carritoGuardado);
 
         if (carritoGuardado.length === 0) {
-            navigate('/carrito');
+            history.push('/carrito');
         }
-    }, [navigate]);
+    }, [history]);
 
     /**
      * Maneja cambios en los campos del formulario
@@ -129,7 +129,7 @@ const Checkout = () => {
                     id: docRef.id
                 }));
 
-                navigate(`/exito?orden=${compra.numeroOrden}&id=${docRef.id}`);
+                history.push(`/exito?orden=${compra.numeroOrden}&id=${docRef.id}`);
             } else {
                 // PAGO FALLIDO - Actualizar estado en Firestore
                 await updateDoc(doc(db, 'compras', docRef.id), {
@@ -143,7 +143,7 @@ const Checkout = () => {
                     id: docRef.id
                 }));
 
-                navigate(`/error?orden=${compra.numeroOrden}&id=${docRef.id}`);
+                history.push(`/error?orden=${compra.numeroOrden}&id=${docRef.id}`);
             }
 
         } catch (error) {
@@ -180,7 +180,7 @@ const Checkout = () => {
                 <h3>No hay productos en el carrito</h3>
                 <button
                     className="btn-ir-catalogo"
-                    onClick={() => navigate('/carrito')}
+                    onClick={() => history.push('/carrito')}
                 >
                     Volver al Carrito
                 </button>
