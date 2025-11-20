@@ -20,11 +20,31 @@
 
 </head>
 <body class="bg-fondo d-flex justify-content-center align-items-center vh-100">
-
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">HuertoHogar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                    aria-controls="navMenu"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Categorías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="resenia.html">Reseña</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <header class="text-center py-4">
+        <img src="../image/Logo_Huerto_Hogar.jpg" alt="Logo de HuertoHogar" class="mb-3" style="max-width: 120px; height: auto;"/>
+    </header>
 <main class="card shadow p-4 rounded" style="width: 100%; max-width: 400px;">
     <h1 class="text-center mb-4 titulo-principal">Iniciar sesión</h1>
 
     <form id="loginForm" novalidate>
+        <div id="errorMessages" class="alert alert-danger" style="display: none;"></div>
         <section class="mb-3">
             <label for="email" class="form-label fw-semibold text-dark">Correo electrónico</label>
             <input
@@ -60,6 +80,9 @@
         <button type="submit" class="btn btn-verde w-100 fw-bold">Ingresar</button>
     </form>
 </main>
+    <footer class="text-center py-3 bg-fondo text-secondary">
+        <small>&copy; 2025 Huerto Hogar | <a href="#" class="text-success">Síguenos en redes sociales</a></small>
+    </footer>
 
 <!-- esto para que no se cierre la ventana -->
 
@@ -67,20 +90,35 @@
     (function () {
         'use strict'
         const form = document.getElementById('loginForm')
+        const errorMessages = document.getElementById('errorMessages')
 
         form.addEventListener('submit', function (event) {
             event.preventDefault()
             event.stopPropagation()
 
-            // Forzamos el validador del navegador
-            if (form.checkValidity()) {
-                form.classList.add('was-validated')
+            let errors = []
+            const email = document.getElementById('email').value.trim()
+            const password = document.getElementById('password').value.trim()
 
+            if (!email) {
+                errors.push('El correo electrónico es obligatorio.')
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errors.push('Ingresa un correo electrónico válido.')
+            }
+
+            if (!password) {
+                errors.push('La contraseña es obligatoria.')
+            } else if (password.length < 6) {
+                errors.push('La contraseña debe tener al menos 6 caracteres.')
+            }
+
+            if (errors.length > 0) {
+                errorMessages.innerHTML = errors.join('<br>')
+                errorMessages.style.display = 'block'
+            } else {
+                errorMessages.style.display = 'none'
                 // Redirige al home si todo está validado correctamente
                 window.location.href = '../../index.html'
-            } else {
-                // No es válido, se muestran los errores
-                form.classList.add('was-validated')
             }
         }, false)
     })()
