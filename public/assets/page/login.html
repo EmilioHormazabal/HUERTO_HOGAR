@@ -19,10 +19,10 @@
     <link rel="stylesheet" href="../css/style.css"/>
 
 </head>
-<body class="bg-fondo d-flex justify-content-center align-items-center vh-100">
+<body class="bg-fondo">
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
         <div class="container">
-            <a class="navbar-brand" href="../../index.html">HuertoHogar</a>
+            <a class="navbar-brand" href="/HUERTO_HOGAR/public/index.html">HuertoHogar</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
                     aria-controls="navMenu"
                     aria-expanded="false" aria-label="Toggle navigation">
@@ -30,56 +30,82 @@
             </button>
             <div class="collapse navbar-collapse" id="navMenu">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Categorías</a></li>
-                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link" href="resenia.html">Reseña</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/HUERTO_HOGAR/public/index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/HUERTO_HOGAR/public/assets/page/catalogo.html">Categorías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/HUERTO_HOGAR/public/assets/page/nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/HUERTO_HOGAR/public/assets/page/blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/HUERTO_HOGAR/public/assets/page/contacto.html">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/HUERTO_HOGAR/public/assets/page/resenia.html">Reseña</a></li>
+                    <li class="nav-item dropdown">
+
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/blog.html">Blog</a></li>
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/carrito.html">Carrito</a></li>
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/catalogo.html">Catálogo</a></li>
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/checkout.html">Checkout</a></li>
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/compraExitosa.html">Compra Exitosa</a></li>
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/compraRealizada.html">Compra Realizada</a></li>
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/contacto.html">Contacto</a></li>
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/errorPago.html">Error Pago</a></li>
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/login.html">Login</a></li>
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/nosotros.html">Nosotros</a></li>
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/registro.html">Registro</a></li>
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/resenia.html">Reseña</a></li>
+                            <li><a class="dropdown-item" href="/HUERTO_HOGAR/public/assets/page/producto.html">Producto</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/HUERTO_HOGAR/public/assets/page/registro.html">Registrarse</a></li>
                 </ul>
             </div>
         </div>
     </nav>
-    <header class="text-center py-4">
-        <img src="../image/Logo_Huerto_Hogar.jpg" alt="Logo de HuertoHogar" class="mb-3" style="max-width: 120px; height: auto;"/>
-    </header>
-<main class="card shadow p-4 rounded" style="width: 100%; max-width: 400px;">
-    <h1 class="text-center mb-4 titulo-principal">Iniciar sesión</h1>
+    <div class="d-flex justify-content-center align-items-center min-vh-100">
+        <div class="text-center">
+            <header class="py-4">
+                <img src="../image/Logo_Huerto_Hogar.jpg" alt="Logo de HuertoHogar" class="mb-3" style="max-width: 120px; height: auto;"/>
+            </header>
+            <main class="card shadow p-4 rounded" style="width: 100%; max-width: 400px;">
+                <h1 class="text-center mb-4 titulo-principal">Iniciar sesión</h1>
 
-    <form id="loginForm" novalidate>
-        <div id="errorMessages" class="alert alert-danger" style="display: none;"></div>
-        <section class="mb-3">
-            <label for="email" class="form-label fw-semibold text-dark">Correo electrónico</label>
-            <input
-                    type="email"
-                    class="form-control"
-                    id="email"
-                    name="email"
-                    placeholder="email@ejemplo.com"
-                    required
-                    aria-describedby="emailHelp"/>
-            <div id="emailHelp" class="form-text text-muted">Nunca compartiremos tu correo.</div>
-            <div class="invalid-feedback">Por favor, ingresa un correo válido.</div>
-        </section>
+                <form id="loginForm" novalidate>
+                    <div id="errorMessages" class="alert alert-danger" style="display: none;"></div>
+                    <section class="mb-3">
+                        <label for="email" class="form-label fw-semibold text-dark">Correo electrónico</label>
+                        <input
+                                type="email"
+                                class="form-control"
+                                id="email"
+                                name="email"
+                                placeholder="email@ejemplo.com"
+                                required
+                                aria-describedby="emailHelp"/>
+                        <div id="emailHelp" class="form-text text-muted">Nunca compartiremos tu correo.</div>
+                        <div class="invalid-feedback">Por favor, ingresa un correo válido.</div>
+                    </section>
 
-        <section class="mb-3">
-            <label for="password" class="form-label fw-semibold text-dark">Contraseña</label>
-            <input
-                    type="password"
-                    class="form-control"
-                    id="password"
-                    name="password"
-                    placeholder="********"
-                    required
-                    minlength="6"/>
-            <div class="invalid-feedback">La contraseña es obligatoria (mínimo 6 caracteres).</div>
-        </section>
+                    <section class="mb-3">
+                        <label for="password" class="form-label fw-semibold text-dark">Contraseña</label>
+                        <input
+                                type="password"
+                                class="form-control"
+                                id="password"
+                                name="password"
+                                placeholder="********"
+                                required
+                                minlength="6"/>
+                        <div class="invalid-feedback">La contraseña es obligatoria (mínimo 6 caracteres).</div>
+                    </section>
 
-        <section class="mb-4 form-check">
-            <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe"/>
-            <label class="form-check-label text-dark" for="rememberMe">Recuérdame</label>
-        </section>
+                    <section class="mb-4 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe" name="rememberMe"/>
+                        <label class="form-check-label text-dark" for="rememberMe">Recuérdame</label>
+                    </section>
 
-        <button type="submit" class="btn btn-verde w-100 fw-bold">Ingresar</button>
-    </form>
-</main>
+                    <button type="submit" class="btn btn-verde w-100 fw-bold" style="color: black;">Ingresar</button>
+                </form>
+            </main>
+        </div>
+    </div>
     <footer class="text-center py-3 bg-fondo text-secondary">
         <small>&copy; 2025 Huerto Hogar | <a href="#" class="text-success">Síguenos en redes sociales</a></small>
     </footer>
@@ -118,7 +144,7 @@
             } else {
                 errorMessages.style.display = 'none'
                 // Redirige al home si todo está validado correctamente
-                window.location.href = '../../index.html'
+                window.location.href = '/HUERTO_HOGAR/public/index.html'
             }
         }, false)
     })()
