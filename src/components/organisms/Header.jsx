@@ -1,8 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+// Importamos el hook del carrito
+import { useCart } from '../../contexts/CartContext';
 
 const Header = () => {
-    // Estilos simples para que se vea como una barra de navegación
+    // Extraemos la cantidad total de items
+    const { totalItems } = useCart();
+
     const headerStyle = {
         background: '#333',
         color: '#fff',
@@ -21,10 +25,10 @@ const Header = () => {
 
     return (
         <header style={headerStyle}>
-            {/* Logo o Nombre de la tienda */}
+            {/* Logo o Nombre */}
             <div style={{ fontSize: '24px', fontWeight: 'bold' }}>
                 <Link to="/" style={{ color: '#fff', textDecoration: 'none' }}>
-                   Mi Proyecto
+                   HuertoHogar 🍎
                 </Link>
             </div>
 
@@ -32,11 +36,18 @@ const Header = () => {
             <nav>
                 <Link to="/" style={linkStyle}>Inicio</Link>
                 <Link to="/catalogo" style={linkStyle}>Catálogo</Link>
-                <Link to="/nosotros" style={linkStyle}>Nosotros</Link>
                 
-                {/* Botones de usuario */}
+                {/* Enlace al Carrito con Contador Dinámico */}
+                <Link to="/carrito" style={linkStyle}>
+                    🛒 Carrito 
+                    {totalItems > 0 && (
+                        <span className="badge bg-success ms-2" style={{ fontSize: '0.8rem' }}>
+                            {totalItems}
+                        </span>
+                    )}
+                </Link>
+
                 <Link to="/perfil-cliente" style={linkStyle}>Mi Perfil</Link>
-                <Link to="/carrito" style={linkStyle}>🛒 Carrito</Link>
             </nav>
         </header>
     );

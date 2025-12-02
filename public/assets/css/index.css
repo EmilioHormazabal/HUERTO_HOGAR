@@ -33,8 +33,6 @@ body {
 }
 
 /* --- HOME: INFORMACIÓN --- */
-/* Eliminamos los márgenes gigantes y dejamos que Bootstrap acomode */
-
 .informacion .aparte {
     color: #666666;
     background-color: #fff;
@@ -59,9 +57,9 @@ body {
     opacity: 0.2; 
 }
 
-/* --- BOTÓN CARRITO (Tu diseño original) --- */
+/* --- BOTÓN CARRITO --- */
 .button-c {
-  --width: 140px; /* Un poco más ancho para que quepa "Comprar" */
+  --width: 140px;
   --height: 45px;
   --button-color: #2e8b57;
   width: var(--width);
@@ -70,7 +68,7 @@ body {
   position: relative;
   border-radius: 0.45em;
   transition: background 0.3s;
-  display: inline-block; /* Importante para que no rompa el layout */
+  display: inline-block;
   cursor: pointer;
 }
 
@@ -138,7 +136,7 @@ body {
   visibility: visible;
 }
 
-/* --- SECCIÓN CATEGORÍAS --- */
+/* --- SECCIÓN CATEGORÍAS (HOME) --- */
 .algunos-productos {
     margin-top: 40px;
 }
@@ -157,9 +155,9 @@ body {
     border-radius: 10px;
     border: none;
     background-size: cover;
-    background-position: center center; /* IMPORTANTE: Centra la imagen de fondo */
+    background-position: center center;
     padding: 40px 20px; 
-    min-height: 250px; /* Asegura que todas tengan el mismo alto mínimo */
+    min-height: 250px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -168,13 +166,13 @@ body {
 }
 
 .algunos-productos .card:hover {
-    transform: translateY(-5px); /* Efecto de elevación al pasar el mouse */
+    transform: translateY(-5px);
 }
 
 .algunos-productos .card h3, 
 .algunos-productos .card p {
     color: #fff;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); /* Más sombra para leer mejor */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
     font-weight: bold;
 }
 
@@ -192,29 +190,28 @@ body {
     background-color: #256d45;
 }
 
-/* --- IMÁGENES DE FONDO DE LAS TARJETAS --- */
-/* Nota: Usamos rutas absolutas desde /assets para asegurar que funcionen en React */
+/* --- CORRECCIÓN AQUÍ: IMÁGENES DE FONDO SOLO PARA EL HOME --- */
+/* Agregamos .algunos-productos antes de .card para que NO afecte al catálogo */
 
-.card:nth-child(1) {
+.algunos-productos .card:nth-child(1) {
     background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("/assets/image/manzanas-fuji.jpg");
 }
-.card:nth-child(2) {
+.algunos-productos .card:nth-child(2) {
     background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("/assets/image/milk-and-glass-scaled.jpg");
 }
-.card:nth-child(3) {
+.algunos-productos .card:nth-child(3) {
     background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("/assets/image/zanahoriasOrganicas.jpg");
 }
-.card:nth-child(4) {
+.algunos-productos .card:nth-child(4) {
     background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("/assets/image/miel.jpg");
 }
-.card:nth-child(5) {
+.algunos-productos .card:nth-child(5) {
     background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("/assets/image/quinoa.jpg");
 }
 
-/* --- MEDIA QUERIES (LIMPIOS) --- */
-/* Ya no necesitamos márgenes locos porque Bootstrap hace el trabajo */
+/* --- MEDIA QUERIES --- */
 @media (min-width: 720px) {
     .informacion .container {
-        /* Ajustes finos si son necesarios */
+        /* Ajustes responsivos */
     }
 }
