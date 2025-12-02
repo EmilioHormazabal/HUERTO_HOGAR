@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useHistory, useLocation } from 'react-router-dom';
-import '/assets/css/exito.css';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 /**
  * Componente de Compra Exitosa
@@ -8,19 +7,19 @@ import '/assets/css/exito.css';
  */
 const CompraExitosa = () => {
     const [compra, setCompra] = useState(null);
-    const history = useHistory();
+    const navigate = useNavigate();
     const location = useLocation();
 
     useEffect(() => {
         const ultimaCompra = JSON.parse(localStorage.getItem('ultimaCompra'));
 
         if (!ultimaCompra) {
-            history.push('/carrito');
+            navigate('/carrito');
             return;
         }
 
         setCompra(ultimaCompra);
-    }, [history]);
+    }, [navigate]);
 
     /**
      * Simula la impresión de la boleta en PDF

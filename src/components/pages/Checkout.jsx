@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { db } from '../../services/firestoreService';
 import { collection, addDoc, updateDoc, doc } from 'firebase/firestore';
-import { useHistory } from 'react-router-dom';
-import '/assets/css/checkout.css';
+import { useNavigate } from 'react-router-dom';
 
 /**
  * Componente de Checkout - Procesamiento de compra
@@ -24,7 +23,7 @@ const Checkout = () => {
         }
     });
     const [procesando, setProcesando] = useState(false);
-    const history = useHistory();
+    const navigate = useNavigate();
 
     // Cargar carrito desde localStorage
     useEffect(() => {
@@ -32,9 +31,9 @@ const Checkout = () => {
         setCarrito(carritoGuardado);
 
         if (carritoGuardado.length === 0) {
-            history.push('/carrito');
+            navigate('/carrito');
         }
-    }, [history]);
+    }, [navigate]);
 
     /**
      * Maneja cambios en los campos del formulario
@@ -129,7 +128,7 @@ const Checkout = () => {
                     id: docRef.id
                 }));
 
-                history.push(`/exito?orden=${compra.numeroOrden}&id=${docRef.id}`);
+                navigate(`/exito?orden=${compra.numeroOrden}&id=${docRef.id}`);
             } else {
                 // PAGO FALLIDO - Actualizar estado en Firestore
                 await updateDoc(doc(db, 'compras', docRef.id), {
@@ -143,7 +142,7 @@ const Checkout = () => {
                     id: docRef.id
                 }));
 
-                history.push(`/error?orden=${compra.numeroOrden}&id=${docRef.id}`);
+                navigate(`/error?orden=${compra.numeroOrden}&id=${docRef.id}`);
             }
 
         } catch (error) {
@@ -180,7 +179,7 @@ const Checkout = () => {
                 <h3>No hay productos en el carrito</h3>
                 <button
                     className="btn-ir-catalogo"
-                    onClick={() => history.push('/carrito')}
+                    onClick={() => navigate('/carrito')}
                 >
                     Volver al Carrito
                 </button>
