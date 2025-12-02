@@ -1,0 +1,755 @@
+openapi: 3.0.3
+info:
+  title: HuertoHogar API (Simulada)
+  version: 1.0.0
+  description: |
+    API REST simulada para cumplir la rúbrica de microservicios.
+    Incluye autenticación, catálogo con stock, ofertas, carrito/checkout,
+    perfiles (cliente, vendedor, admin), contactos y CRUD de tiendas.
+servers:
+  - url: https://api.huertohogar.local/v1
+    description: Servidor simulado para documentación.
+tags:
+  - name: Autenticacion
+  - name: Catalogo
+  - name: Ofertas
+  - name: Carrito
+  - name: Clientes
+  - name: Vendedores
+  - name: Admin
+  - name: Contactos
+  - name: Tiendas
+paths:
+  /auth/register:
+    post:
+      tags: [Autenticacion]
+      summary: Registrar nuevo usuario (cliente o vendedor)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Usuario creado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /auth/login:
+    post:
+      tags: [Autenticacion]
+      summary: Iniciar sesión y obtener token simulado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Sesión iniciada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+  /productos:
+    get:
+      tags: [Catalogo]
+      summary: Listar productos con filtros por categoría u ofertas
+      parameters:
+        - in: query
+          name: categoria
+          schema:
+            type: string
+        - in: query
+          name: enOferta
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Lista de productos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Producto'
+    post:
+      tags: [Vendedores]
+      summary: Crear producto (solo vendedor/admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoCreate'
+      responses:
+        '201':
+          description: Producto creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+  /productos/{id}:
+    get:
+      tags: [Catalogo]
+      summary: Obtener detalle de producto
+      parameters:
+        - $ref: '#/components/parameters/ProductoId'
+      responses:
+        '200':
+          description: Producto encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+    patch:
+      tags: [Vendedores]
+      summary: Actualizar stock/precio
+      parameters:
+        - $ref: '#/components/parameters/ProductoId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductoUpdate'
+      responses:
+        '200':
+          description: Producto actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Producto'
+  /ofertas:
+    get:
+      tags: [Ofertas]
+      summary: Listar productos en oferta
+      responses:
+        '200':
+          description: Lista de ofertas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Oferta'
+    post:
+      tags: [Admin]
+      summary: Crear oferta basada en un producto existente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfertaCreate'
+      responses:
+        '201':
+          description: Oferta creada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Oferta'
+  /carritos/{clienteId}/items:
+    post:
+      tags: [Carrito]
+      summary: Agregar producto al carrito del cliente (simulado)
+      parameters:
+        - $ref: '#/components/parameters/ClienteId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CarritoItem'
+      responses:
+        '200':
+          description: Carrito actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Carrito'
+  /checkout:
+    post:
+      tags: [Carrito]
+      summary: Procesar checkout (valida login y stock)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+      responses:
+        '201':
+          description: Orden generada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Compra'
+  /contactos:
+    post:
+      tags: [Contactos]
+      summary: Registrar mensaje de contacto asociado a un usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactoCreate'
+      responses:
+        '201':
+          description: Contacto guardado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contacto'
+  /clientes/{id}:
+    get:
+      tags: [Clientes]
+      summary: Obtener perfil de cliente
+      parameters:
+        - $ref: '#/components/parameters/ClienteId'
+      responses:
+        '200':
+          description: Perfil del cliente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cliente'
+    put:
+      tags: [Clientes]
+      summary: Actualizar nombre de usuario del cliente
+      parameters:
+        - $ref: '#/components/parameters/ClienteId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClienteUpdate'
+      responses:
+        '200':
+          description: Cliente actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Cliente'
+  /clientes/{id}/compras:
+    get:
+      tags: [Clientes]
+      summary: Listar historial de compras del cliente
+      parameters:
+        - $ref: '#/components/parameters/ClienteId'
+      responses:
+        '200':
+          description: Lista de compras
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Compra'
+  /clientes/{id}/contactos:
+    get:
+      tags: [Clientes]
+      summary: Ver mensajes de contacto enviados por el cliente
+      parameters:
+        - $ref: '#/components/parameters/ClienteId'
+      responses:
+        '200':
+          description: Lista de contactos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Contacto'
+  /vendedores/{id}:
+    get:
+      tags: [Vendedores]
+      summary: Obtener perfil del vendedor
+      parameters:
+        - $ref: '#/components/parameters/VendedorId'
+      responses:
+        '200':
+          description: Perfil de vendedor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vendedor'
+    put:
+      tags: [Vendedores]
+      summary: Actualizar nombre del vendedor
+      parameters:
+        - $ref: '#/components/parameters/VendedorId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VendedorUpdate'
+      responses:
+        '200':
+          description: Vendedor actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vendedor'
+  /vendedores/{id}/productos:
+    get:
+      tags: [Vendedores]
+      summary: Ver productos publicados por el vendedor
+      parameters:
+        - $ref: '#/components/parameters/VendedorId'
+      responses:
+        '200':
+          description: Lista de productos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Producto'
+  /vendedores/{id}/compras:
+    get:
+      tags: [Vendedores]
+      summary: Ver compras relacionadas a los productos del vendedor
+      parameters:
+        - $ref: '#/components/parameters/VendedorId'
+      responses:
+        '200':
+          description: Lista de compras
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Compra'
+  /admin/{id}:
+    get:
+      tags: [Admin]
+      summary: Obtener datos del administrador (Firebase Auth)
+      parameters:
+        - $ref: '#/components/parameters/AdminId'
+      responses:
+        '200':
+          description: Perfil del admin
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Admin'
+    put:
+      tags: [Admin]
+      summary: Actualizar nombre del admin
+      parameters:
+        - $ref: '#/components/parameters/AdminId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminUpdate'
+      responses:
+        '200':
+          description: Admin actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Admin'
+  /tiendas:
+    get:
+      tags: [Tiendas]
+      summary: Listar tiendas para el dashboard admin
+      responses:
+        '200':
+          description: Lista de tiendas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tienda'
+    post:
+      tags: [Tiendas]
+      summary: Crear tienda
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TiendaCreate'
+      responses:
+        '201':
+          description: Tienda creada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tienda'
+  /tiendas/{id}:
+    put:
+      tags: [Tiendas]
+      summary: Actualizar tienda
+      parameters:
+        - $ref: '#/components/parameters/TiendaId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TiendaUpdate'
+      responses:
+        '200':
+          description: Tienda actualizada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tienda'
+    delete:
+      tags: [Tiendas]
+      summary: Eliminar tienda
+      parameters:
+        - $ref: '#/components/parameters/TiendaId'
+      responses:
+        '204':
+          description: Tienda eliminada
+components:
+  parameters:
+    ProductoId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: string
+    ClienteId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: string
+    VendedorId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: string
+    AdminId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: string
+    TiendaId:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: string
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [nombre, apellido, email, password, rol]
+      properties:
+        nombre:
+          type: string
+          example: Camila
+        apellido:
+          type: string
+          example: Rojas
+        email:
+          type: string
+          format: email
+          example: camila@huertohogar.cl
+        password:
+          type: string
+          format: password
+        rol:
+          type: string
+          enum: [cliente, vendedor]
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          example: cliente@huertohogar.cl
+        password:
+          type: string
+          format: password
+    AuthResponse:
+      type: object
+      properties:
+        token:
+          type: string
+          description: Token simulado para las peticiones
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+        usuario:
+          $ref: '#/components/schemas/UsuarioBase'
+    UsuarioBase:
+      type: object
+      properties:
+        id:
+          type: string
+          example: usr_001
+        nombre:
+          type: string
+          example: Camila Rojas
+        rol:
+          type: string
+          enum: [cliente, vendedor, admin]
+    Producto:
+      type: object
+      properties:
+        id:
+          type: string
+          example: prod_001
+        nombre:
+          type: string
+        descripcion:
+          type: string
+        categoria:
+          type: string
+          example: verduras
+        precio:
+          type: number
+          format: float
+          example: 4990
+        precioAnterior:
+          type: number
+          format: float
+          nullable: true
+          example: 5990
+        stock:
+          type: integer
+          example: 25
+        imagen:
+          type: string
+          format: uri
+        enOferta:
+          type: boolean
+          default: false
+    ProductoCreate:
+      allOf:
+        - $ref: '#/components/schemas/Producto'
+      required: [nombre, categoria, precio, stock]
+    ProductoUpdate:
+      type: object
+      properties:
+        nombre:
+          type: string
+        precio:
+          type: number
+          format: float
+        stock:
+          type: integer
+        enOferta:
+          type: boolean
+    Oferta:
+      type: object
+      properties:
+        id:
+          type: string
+        productoId:
+          type: string
+        descuento:
+          type: number
+          format: float
+          description: Porcentaje o monto de descuento
+        precioOferta:
+          type: number
+          format: float
+        vigenteHasta:
+          type: string
+          format: date
+    OfertaCreate:
+      type: object
+      required: [productoId, descuento]
+      properties:
+        productoId:
+          type: string
+        descuento:
+          type: number
+          format: float
+        vigenteHasta:
+          type: string
+          format: date
+    CarritoItem:
+      type: object
+      required: [productoId, cantidad]
+      properties:
+        productoId:
+          type: string
+        cantidad:
+          type: integer
+          minimum: 1
+    Carrito:
+      type: object
+      properties:
+        clienteId:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CarritoItem'
+    CheckoutRequest:
+      type: object
+      required: [clienteId, items, direccion, total]
+      properties:
+        clienteId:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CarritoItem'
+        direccion:
+          $ref: '#/components/schemas/Direccion'
+        total:
+          type: number
+          format: float
+        metodoPago:
+          type: string
+          example: tarjeta
+    Compra:
+      type: object
+      properties:
+        id:
+          type: string
+        numeroOrden:
+          type: string
+          example: ORD20251202001
+        estado:
+          type: string
+          enum: [pendiente, completada, fallida]
+        total:
+          type: number
+          format: float
+        productos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Producto'
+        fecha:
+          type: string
+          format: date-time
+        clienteId:
+          type: string
+    ContactoCreate:
+      type: object
+      required: [clienteId, asunto, mensaje]
+      properties:
+        clienteId:
+          type: string
+        asunto:
+          type: string
+        mensaje:
+          type: string
+        via:
+          type: string
+          example: sitio-web
+    Contacto:
+      allOf:
+        - $ref: '#/components/schemas/ContactoCreate'
+        - type: object
+          properties:
+            id:
+              type: string
+            fecha:
+              type: string
+              format: date-time
+    Cliente:
+      allOf:
+        - $ref: '#/components/schemas/UsuarioBase'
+        - type: object
+          properties:
+            email:
+              type: string
+              format: email
+            historialCompras:
+              type: array
+              items:
+                $ref: '#/components/schemas/Compra'
+            contactos:
+              type: array
+              items:
+                $ref: '#/components/schemas/Contacto'
+    ClienteUpdate:
+      type: object
+      properties:
+        nombre:
+          type: string
+    Vendedor:
+      allOf:
+        - $ref: '#/components/schemas/UsuarioBase'
+        - type: object
+          properties:
+            productos:
+              type: array
+              items:
+                $ref: '#/components/schemas/Producto'
+            ventas:
+              type: array
+              items:
+                $ref: '#/components/schemas/Compra'
+    VendedorUpdate:
+      type: object
+      properties:
+        nombre:
+          type: string
+    Admin:
+      allOf:
+        - $ref: '#/components/schemas/UsuarioBase'
+        - type: object
+          properties:
+            email:
+              type: string
+              format: email
+    AdminUpdate:
+      type: object
+      properties:
+        nombre:
+          type: string
+    Tienda:
+      type: object
+      properties:
+        id:
+          type: string
+        nombre:
+          type: string
+        direccion:
+          type: string
+        horario:
+          type: string
+          example: "Lunes a Viernes 09:00-18:00"
+        encargado:
+          type: string
+    TiendaCreate:
+      allOf:
+        - $ref: '#/components/schemas/Tienda'
+      required: [nombre, direccion]
+    TiendaUpdate:
+      type: object
+      properties:
+        nombre:
+          type: string
+        direccion:
+          type: string
+        horario:
+          type: string
+        encargado:
+          type: string
+    Direccion:
+      type: object
+      properties:
+        calle:
+          type: string
+        departamento:
+          type: string
+          nullable: true
+        region:
+          type: string
+        comuna:
+          type: string
+        indicaciones:
+          type: string
+          nullable: true
