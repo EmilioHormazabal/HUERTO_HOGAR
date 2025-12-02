@@ -21,7 +21,7 @@ class CRUDFunctions {
             if (typeof firebase !== 'undefined' && !firebase.apps.length) {
                 firebase.initializeApp(firebaseConfig);
             }
-
+            
             this.db = firebase.firestore();
             console.log('Firebase listo para CRUD');
         } catch (error) {
@@ -44,10 +44,10 @@ class CRUDFunctions {
     mostrarCargaResumen() {
         const elementosCarga = [
             'totalCompras', 'proyeccionCompras',
-            'totalProductos', 'inventarioTotal',
+            'totalProductos', 'inventarioTotal', 
             'totalUsuarios', 'nuevosUsuariosMes'
         ];
-
+        
         elementosCarga.forEach(id => {
             const elemento = document.getElementById(id);
             if (elemento) {
@@ -69,12 +69,12 @@ class CRUDFunctions {
         const elementosError = {
             'totalCompras': '0',
             'proyeccionCompras': '0',
-            'totalProductos': '0',
+            'totalProductos': '0', 
             'inventarioTotal': '0',
             'totalUsuarios': '0',
             'nuevosUsuariosMes': '0'
         };
-
+        
         for (const [id, valor] of Object.entries(elementosError)) {
             const elemento = document.getElementById(id);
             if (elemento) {
@@ -82,7 +82,7 @@ class CRUDFunctions {
                 elemento.classList.add('error-state');
             }
         }
-
+        
         console.error('Error en resumen:', mensaje);
     }
 
@@ -92,16 +92,16 @@ class CRUDFunctions {
         try {
             console.log('Cargando resumenes del dashboard...');
             this.mostrarCargaResumen();
-
+            
             const [comprasData, productosData, usuariosData] = await Promise.all([
                 this.obtenerDatosCompras(),
-                this.obtenerDatosProductos(),
+                this.obtenerDatosProductos(), 
                 this.obtenerDatosUsuarios()
             ]);
-
+            
             this.actualizarResumenes(comprasData, productosData, usuariosData);
             this.ocultarCargaResumen();
-
+            
         } catch (error) {
             console.error('Error cargando resumenes:', error);
             this.mostrarErrorResumen(error.message);
@@ -114,16 +114,16 @@ class CRUDFunctions {
                 .orderBy("fecha", "desc")
                 .limit(100)
                 .get();
-
+                
             const compras = snapshot.docs.map(doc => ({
                 ...doc.data(),
                 fecha: doc.data().fecha?.toDate?.() || doc.data().fecha
             }));
-
+            
             const totalCompras = compras.length;
             const ingresosTotales = compras.reduce((sum, compra) => sum + (compra.total || 0), 0);
             const proyeccion = this.calcularProyeccion(compras);
-
+            
             return { totalCompras, ingresosTotales, proyeccion };
         } catch (error) {
             throw new Error(`Compras: ${error.message}`);
@@ -134,12 +134,12 @@ class CRUDFunctions {
         try {
             const snapshot = await this.db.collection("producto").get();
             const productos = snapshot.docs.map(doc => doc.data());
-
+            
             const totalProductos = productos.length;
             const productosActivos = productos.filter(p => p.activo !== false).length;
             const inventarioTotal = productos.reduce((sum, p) => sum + (p.stock || 0), 0);
             const bajoStock = productos.filter(p => (p.stock || 0) < 10).length;
-
+            
             return { totalProductos, productosActivos, inventarioTotal, bajoStock };
         } catch (error) {
             throw new Error(`Productos: ${error.message}`);
@@ -153,11 +153,11 @@ class CRUDFunctions {
                 ...doc.data(),
                 createdAt: doc.data().createdAt?.toDate?.() || doc.data().createdAt
             }));
-
+            
             const totalUsuarios = usuarios.length;
             const nuevosUsuariosMes = this.contarUsuariosEsteMes(usuarios);
             const usuariosActivos = usuarios.filter(u => u.activo !== false).length;
-
+            
             return { totalUsuarios, nuevosUsuariosMes, usuariosActivos };
         } catch (error) {
             throw new Error(`Usuarios: ${error.message}`);
@@ -171,32 +171,32 @@ class CRUDFunctions {
         if (document.getElementById('proyeccionCompras')) {
             document.getElementById('proyeccionCompras').textContent = comprasData.proyeccion;
         }
-
+        
         if (document.getElementById('totalProductos')) {
             document.getElementById('totalProductos').textContent = productosData.totalProductos;
         }
         if (document.getElementById('inventarioTotal')) {
             document.getElementById('inventarioTotal').textContent = productosData.inventarioTotal;
         }
-
+        
         if (document.getElementById('totalUsuarios')) {
             document.getElementById('totalUsuarios').textContent = usuariosData.totalUsuarios;
         }
         if (document.getElementById('nuevosUsuariosMes')) {
             document.getElementById('nuevosUsuariosMes').textContent = usuariosData.nuevosUsuariosMes;
         }
-
+        
         console.log('Resumenes actualizados correctamente');
     }
 
     calcularProyeccion(compras) {
         if (compras.length === 0) return 0;
-
+        
         const ultimoMes = this.obtenerComprasUltimoMes(compras);
         const mesAnterior = this.obtenerComprasMesAnterior(compras);
-
+        
         if (mesAnterior.length === 0) return 100;
-
+        
         const crecimiento = ((ultimoMes.length - mesAnterior.length) / mesAnterior.length) * 100;
         return Math.max(0, Math.round(crecimiento));
     }
@@ -214,7 +214,7 @@ class CRUDFunctions {
         const ahora = new Date();
         const primerDiaMesAnterior = new Date(ahora.getFullYear(), ahora.getMonth() - 1, 1);
         const ultimoDiaMesAnterior = new Date(ahora.getFullYear(), ahora.getMonth(), 0);
-
+        
         return compras.filter(compra => {
             const fechaCompra = compra.fecha?.toDate ? compra.fecha.toDate() : new Date(compra.fecha);
             return fechaCompra >= primerDiaMesAnterior && fechaCompra <= ultimoDiaMesAnterior;
@@ -224,7 +224,7 @@ class CRUDFunctions {
     contarUsuariosEsteMes(usuarios) {
         const ahora = new Date();
         const primerDiaMes = new Date(ahora.getFullYear(), ahora.getMonth(), 1);
-
+        
         return usuarios.filter(usuario => {
             const fechaCreacion = usuario.createdAt?.toDate ? usuario.createdAt.toDate() : new Date(usuario.createdAt);
             return fechaCreacion >= primerDiaMes;
@@ -238,13 +238,13 @@ class CRUDFunctions {
             const snapshot = await this.db.collection("compras")
                 .orderBy("fecha", "desc")
                 .get();
-
+            
             const ordenes = snapshot.docs.map(doc => ({
                 id: doc.id,
                 ...doc.data(),
                 fecha: doc.data().fecha?.toDate?.() || doc.data().fecha
             }));
-
+            
             this.mostrarOrdenes(ordenes);
         } catch (error) {
             console.error('Error cargando ordenes:', error);
@@ -354,7 +354,7 @@ class CRUDFunctions {
             const doc = await this.db.collection("producto").doc(productoId).get();
             if (doc.exists) {
                 const producto = doc.data();
-
+                
                 const elementos = {
                     'productoId': productoId,
                     'productoNombre': producto.nombre || '',
@@ -402,7 +402,7 @@ class CRUDFunctions {
                 producto.createdAt = firebase.firestore.FieldValue.serverTimestamp();
                 await this.db.collection("producto").add(producto);
             }
-
+            
             alert('Producto guardado correctamente');
             this.cerrarModal('modalProducto');
             this.cargarProductos();
@@ -430,10 +430,10 @@ class CRUDFunctions {
         try {
             console.log('Cargando categorias desde productos...');
             this.mostrarLoading('categorias-tbody');
-
+            
             const productosSnapshot = await this.db.collection("producto").get();
             const categorias = this.extraerCategoriasDeProductosSnapshot(productosSnapshot);
-
+            
             console.log('Categorias extraidas:', categorias.length);
             this.mostrarCategorias(categorias);
         } catch (error) {
@@ -444,12 +444,12 @@ class CRUDFunctions {
 
     extraerCategoriasDeProductosSnapshot(productosSnapshot) {
         const categoriasMap = new Map();
-
+        
         productosSnapshot.docs.forEach(doc => {
             const producto = doc.data();
             if (producto.categoria && producto.categoria.trim() !== '') {
                 const categoriaNombre = producto.categoria.trim();
-
+                
                 if (!categoriasMap.has(categoriaNombre)) {
                     categoriasMap.set(categoriaNombre, {
                         id: categoriaNombre,
@@ -459,7 +459,7 @@ class CRUDFunctions {
                         esExtraida: true
                     });
                 }
-
+                
                 const categoria = categoriasMap.get(categoriaNombre);
                 categoria.productosCount++;
             }
@@ -553,7 +553,7 @@ class CRUDFunctions {
             });
 
             const seleccion = prompt(`${mensaje}\nIngrese los numeros separados por coma (ej: 1,3,5) o "todos" para asignar a todos:`);
-
+            
             if (!seleccion) return;
 
             if (seleccion.toLowerCase() === 'todos') {
@@ -566,7 +566,7 @@ class CRUDFunctions {
                 alert(`Categoria "${nombreCategoria}" asignada a ${productosSinCategoria.length} productos`);
             } else {
                 const indices = seleccion.split(',').map(i => parseInt(i.trim()) - 1).filter(i => !isNaN(i) && i < productosSinCategoria.length);
-
+                
                 for (const index of indices) {
                     const doc = productosSinCategoria[index];
                     await this.db.collection("producto").doc(doc.id).update({
@@ -707,10 +707,10 @@ class CRUDFunctions {
         try {
             console.log('Cargando usuarios desde Firestore...');
             this.mostrarLoading('usuarios-tbody');
-
+            
             const snapshot = await this.db.collection("usuario").get();
             console.log('Usuarios encontrados:', snapshot.size);
-
+            
             const usuarios = snapshot.docs.map(doc => {
                 const data = doc.data();
                 console.log('Usuario:', doc.id, data);
@@ -721,7 +721,7 @@ class CRUDFunctions {
                     updatedAt: data.updatedAt?.toDate?.() || data.updatedAt
                 };
             });
-
+            
             this.mostrarUsuarios(usuarios);
         } catch (error) {
             console.error('Error cargando usuarios:', error);
@@ -785,11 +785,11 @@ class CRUDFunctions {
         try {
             console.log('Cargando datos del usuario:', usuarioId);
             const doc = await this.db.collection("usuario").doc(usuarioId).get();
-
+            
             if (doc.exists) {
                 const usuario = doc.data();
                 console.log('Datos del usuario:', usuario);
-
+                
                 const elementos = {
                     'usuarioId': usuarioId,
                     'usuarioRun': usuario.run || '',
@@ -820,7 +820,7 @@ class CRUDFunctions {
                 if (titulo) {
                     titulo.textContent = 'Editar Usuario';
                 }
-
+                
                 const passwordField = document.getElementById('passwordField');
                 if (passwordField) {
                     passwordField.style.display = 'none';
@@ -838,7 +838,7 @@ class CRUDFunctions {
     async guardarUsuario(usuarioData) {
         try {
             console.log('Guardando usuario:', usuarioData);
-
+            
             const usuario = {
                 run: usuarioData.run,
                 nombre: usuarioData.nombre,
@@ -859,15 +859,15 @@ class CRUDFunctions {
                 console.log('Usuario actualizado:', usuarioData.id);
             } else {
                 usuario.createdAt = firebase.firestore.FieldValue.serverTimestamp();
-
+                
                 if (usuarioData.clave) {
                     usuario.clave = usuarioData.clave;
                 }
-
+                
                 const docRef = await this.db.collection("usuario").add(usuario);
                 console.log('Usuario creado con ID:', docRef.id);
             }
-
+            
             alert('Usuario guardado correctamente');
             this.cerrarModal('modalUsuario');
             this.cargarUsuarios();
@@ -894,7 +894,7 @@ class CRUDFunctions {
     async cambiarEstadoUsuario(usuarioId, estadoActual) {
         const nuevoEstado = !estadoActual;
         const accion = nuevoEstado ? 'activar' : 'desactivar';
-
+        
         if (!confirm(`Estas seguro de que deseas ${accion} este usuario?`)) return;
 
         try {
@@ -983,7 +983,7 @@ class CRUDFunctions {
         if (ventasDiv) {
             const totalVentas = ventas.length;
             const ingresosTotales = ventas.reduce((sum, venta) => sum + (venta.total || 0), 0);
-
+            
             ventasDiv.innerHTML = `
                 <h5>Resumen de Ventas</h5>
                 <div class="reporte-item">
@@ -1006,7 +1006,7 @@ class CRUDFunctions {
         if (productosDiv) {
             const productosActivos = productos.filter(p => p.activo !== false).length;
             const stockTotal = productos.reduce((sum, producto) => sum + (producto.stock || 0), 0);
-
+            
             productosDiv.innerHTML = `
                 <h5>Inventario y Productos</h5>
                 <div class="reporte-item">
@@ -1074,7 +1074,7 @@ class CRUDFunctions {
             const profileCorreo = document.getElementById('profileCorreo');
             const profileClave = document.getElementById('profileClave');
             const profileTelefono = document.getElementById('profileTelefono');
-
+            
             if (profileNombre) profileNombre.value = usuario.nombre || '';
             if (profileCorreo) profileCorreo.value = usuario.correo || '';
             if (profileClave) profileClave.value = usuario.clave || '';
@@ -1118,7 +1118,7 @@ class CRUDFunctions {
     getRolClass(rol) {
         const roles = {
             'admin': 'admin',
-            'cliente': 'cliente',
+            'cliente': 'cliente', 
             'usuario': 'usuario'
         };
         return roles[rol] || 'usuario';
@@ -1179,15 +1179,15 @@ document.addEventListener('DOMContentLoaded', () => {
             crudFunctions.cargarCategorias();
         }
     }, 1000);
-
+    
     const hoy = new Date().toISOString().split('T')[0];
     const primerDiaMes = new Date();
     primerDiaMes.setDate(1);
     const primerDiaStr = primerDiaMes.toISOString().split('T')[0];
-
+    
     const fechaInicio = document.getElementById('fechaInicio');
     const fechaFin = document.getElementById('fechaFin');
-
+    
     if (fechaInicio) fechaInicio.value = primerDiaStr;
     if (fechaFin) fechaFin.value = hoy;
 });
@@ -1208,12 +1208,12 @@ function verDetalleOrden(ordenId) {
 function filtrarOrdenes() {
     const filtro = document.getElementById('filtroEstado').value;
     const filas = document.querySelectorAll('#ordenes-tbody tr');
-
+    
     filas.forEach(fila => {
         if (fila.classList.contains('no-data') || fila.classList.contains('loading') || fila.classList.contains('error-message')) {
             return;
         }
-
+        
         const estado = fila.querySelector('.badge').textContent.toLowerCase();
         if (!filtro || estado === filtro) {
             fila.style.display = '';
@@ -1242,7 +1242,7 @@ function mostrarModalProducto(productoId = null) {
 
 function guardarProducto(event) {
     event.preventDefault();
-
+    
     const productoData = {
         id: document.getElementById('productoId').value,
         nombre: document.getElementById('productoNombre').value,
@@ -1310,7 +1310,7 @@ function mostrarModalUsuario(usuarioId = null) {
 
 function guardarUsuario(event) {
     event.preventDefault();
-
+    
     const usuarioData = {
         id: document.getElementById('usuarioId').value,
         run: document.getElementById('usuarioRun').value,
@@ -1357,7 +1357,7 @@ function generarReporte() {
 // Perfil
 function actualizarPerfil(event) {
     event.preventDefault();
-
+    
     const perfilData = {
         nombre: document.getElementById('profileNombre').value,
         email: document.getElementById('profileEmail').value,
@@ -1393,7 +1393,7 @@ window.onclick = function(event) {
 
 function navegarA(seccion) {
     console.log('Navegando a:', seccion);
-
+    
     const secciones = ['dashboard', 'ordenes', 'productos', 'categorias', 'usuarios', 'reportes', 'perfil'];
     secciones.forEach(sec => {
         const elemento = document.getElementById(sec);
@@ -1403,10 +1403,10 @@ function navegarA(seccion) {
     const seccionActiva = document.getElementById(seccion);
     if (seccionActiva) {
         seccionActiva.style.display = 'block';
-
+        
         setTimeout(() => {
             if (!window.crudFunctions) return;
-
+            
             switch(seccion) {
                 case 'dashboard':
                     console.log('Cargando resumenes del dashboard...');
@@ -1435,7 +1435,7 @@ function navegarA(seccion) {
     document.querySelectorAll('.menu-link').forEach(link => {
         link.classList.remove('active');
     });
-
+    
     const menuActivo = document.querySelector(`[href="#${seccion}"]`);
     if (menuActivo) {
         menuActivo.classList.add('active');
@@ -1444,7 +1444,7 @@ function navegarA(seccion) {
 
 function inicializarNavegacion() {
     console.log('Inicializando Navegacion...');
-
+    
     document.querySelectorAll('.menu-link').forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
@@ -1452,7 +1452,7 @@ function inicializarNavegacion() {
             navegarA(target);
         });
     });
-
+    
     setTimeout(() => {
         navegarA('dashboard');
     }, 1000);

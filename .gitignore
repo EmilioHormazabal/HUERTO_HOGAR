@@ -48,6 +48,12 @@ lib-cov/
 # Grunt intermediate storage
 .grunt/
 
+# Cache
+.cache/
+
+# Eliminar datos innecesarios y pesados
+.cache/
+
 # Bower dependency directory
 bower_components/
 

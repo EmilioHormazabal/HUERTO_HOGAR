@@ -21,7 +21,7 @@ class CrudManager {
 
     async cargarModulo(modulo) {
         console.log(`Cargando módulo: ${modulo}`);
-
+        
         if (!window.crudManager) {
             console.error('CRUD Manager no disponible');
             this.mostrarError(modulo);
@@ -29,7 +29,7 @@ class CrudManager {
         }
 
         this.currentModule = modulo;
-
+        
         try {
             await this.cargarDatos();
             this.renderizarVista();
@@ -80,13 +80,13 @@ class CrudManager {
             html += '<div class="no-data"><p>No hay datos disponibles</p></div>';
         } else {
             html += '<div class="table-responsive"><table class="crud-table"><tbody>';
-
+            
             if (this.currentModule === 'reportes') {
                 html += this.renderizarReportes();
             } else {
                 html += this.currentData.map(item => this.renderizarFila(item)).join('');
             }
-
+            
             html += '</tbody></table></div>';
         }
 
@@ -122,7 +122,7 @@ class CrudManager {
     renderizarReportes() {
         const { ventas = [], productosMasVendidos = [] } = this.currentData;
         let html = '';
-
+        
         if (ventas.length > 0) {
             html += ventas.map(venta => `
                 <tr>
@@ -132,7 +132,7 @@ class CrudManager {
                 </tr>
             `).join('');
         }
-
+        
         return html;
     }
 
@@ -152,7 +152,7 @@ class CrudManager {
     getModuloNombre(modulo) {
         const nombres = {
             'ordenes': 'Órdenes',
-            'productos': 'Productos',
+            'productos': 'Productos', 
             'categorias': 'Categorías',
             'usuarios': 'Usuarios',
             'reportes': 'Reportes'

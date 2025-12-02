@@ -1,6 +1,9 @@
 import { db } from "../config/firebase";
 import { collection, addDoc} from "firebase/firestore";
 
+// --- LA SOLUCIÓN: Exportamos db para que los otros archivos lo puedan usar ---
+export { db }; 
+
 export async function addUser(user){
     try {
         const docRef = await addDoc(collection(db, "usuario"), {

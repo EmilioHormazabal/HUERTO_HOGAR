@@ -1,62 +1,51 @@
-/* Nuevo */
-*{
+/* --- RESET BÁSICO --- */
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-.navbar.navbar-expand-lg.navbar-light.bg-light .container .navbar-brand, .nav-link {
-    color: #2e8b57;
+/* --- ESTILOS GLOBALES --- */
+body {
+    overflow-x: hidden; /* Evita el scroll horizontal si algo se sale */
 }
 
-.bienvenida{
+.navbar.navbar-expand-lg.navbar-light.bg-light .container .navbar-brand, .nav-link {
+    color: #2e8b57 !important; /* !important asegura que pise a Bootstrap */
+}
+
+/* --- HOME: BIENVENIDA --- */
+.bienvenida {
     color: #333333;
     padding: 20px;
     text-align: center;
 }
 
-.bienvenida img{
-    max-width: 150px;
-    height: auto;
-    margin-top: 10px;
+.bienvenida img {
     border-radius: 100px;
+    /* Las dimensiones se controlan ahora desde el JSX o clases Bootstrap */
 }
 
-.aparte-navegacion{
-    margin-bottom: 10px;
-    margin-left: 20px;
-}
 .bienvenida p {
     color: #666666;
     font-weight: 500;
+    margin-top: 15px;
 }
 
+/* --- HOME: INFORMACIÓN --- */
 .informacion .aparte {
-    margin-top: 5px;
-    margin-left: 3px;
     color: #666666;
     background-color: #fff;
-    display: inline-block;
-    padding: 10px 15px;
+    padding: 15px;
     border-radius: 5px;
 }
 
-.informacion .container {
-    max-width: 400px;
-    height: auto;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    margin: 0 20px;
+.informacion .container p {
+    margin-bottom: 20px;
+    line-height: 1.6;
 }
 
-.informacion .container img {
-    max-width: 80%;
-    height: auto;
-    border-radius: 10px;
-    margin-left: 4px;
-}
-
+/* Fondo de textura */
 .background-principal {
     position: fixed;
     top: 0;
@@ -68,11 +57,10 @@
     opacity: 0.2; 
 }
 
-/*Nuevo carrito*/
-/* From Uiverse.io by JaydipPrajapati1910 */ 
+/* --- BOTÓN CARRITO --- */
 .button-c {
-  --width: 100px;
-  --height: 35px;
+  --width: 140px;
+  --height: 45px;
   --button-color: #2e8b57;
   width: var(--width);
   height: var(--height);
@@ -80,7 +68,8 @@
   position: relative;
   border-radius: 0.45em;
   transition: background 0.3s;
-  margin-top: 10px;
+  display: inline-block;
+  cursor: pointer;
 }
 
 .button-c::before {
@@ -109,6 +98,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  color: white;
+  font-weight: bold;
 }
 
 .button-wrapper,.text,.icon {
@@ -120,13 +111,8 @@
   color: #fff;
 }
 
-.text {
-  top: 0
-}
-
-.text,.icon {
-  transition: top 0.5s;
-}
+.text { top: 0; }
+.text,.icon { transition: top 0.5s; }
 
 .icon {
   color: #fff;
@@ -141,184 +127,91 @@
   height: 24px;
 }
 
-.button-c:hover {
-  background: #2e8b57;
-}
-
-.button-c:hover .text {
-  top: -100%;
-}
-
-.button-c:hover .icon {
-  top: 0;
-}
+.button-c:hover { background: #256d45; }
+.button-c:hover .text { top: -100%; }
+.button-c:hover .icon { top: 0; }
 
 .button-c:hover:before,.button:hover:after {
   opacity: 1;
   visibility: visible;
 }
-/* Fin Carrito*/
 
-.algunos-productos{
+/* --- SECCIÓN CATEGORÍAS (HOME) --- */
+.algunos-productos {
     margin-top: 40px;
 }
 
-.algunos-productos .container{
-    border-radius: 5px;
-    padding: 100px 0px 50px 0px;
-    text-align: center;
-    
-}
-.algunos-productos h2{
-    margin: 10%;
-    margin-top: -40px;
+.algunos-productos h2 {
     background-color: #fff;
     border-radius: 10px;
     color: #333333;
+    display: inline-block;
+    padding: 10px 20px;
+    margin-bottom: 30px;
 }   
 
-.algunos-productos .container h3{
-    margin: 10px 0;
-    color: #fff;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-    margin-top: -20px;
-}
-
-.algunos-productos .container p{
-    display: block;
-    color: #fff;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-.algunos-productos .card{
+.algunos-productos .card {
     background-color: #97bd99;
     border-radius: 10px;
     border: none;
     background-size: cover;
-    padding: 40px; 
-    margin-top: 15px;
-    margin: 0 10px 15px 10px;
+    background-position: center center;
+    padding: 40px 20px; 
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
 }
 
-.card:first-child{
-    background-image: linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.5),
-        rgba(0, 0, 0, 0.5)
-    ), 
-    url("../image/manzanas-fuji.jpg");
+.algunos-productos .card:hover {
+    transform: translateY(-5px);
 }
 
-.card:nth-child(2){
-    background-image: linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.5),
-        rgba(0, 0, 0, 0.5)
-    ), 
-    url("../image/milk-and-glass-scaled.jpg");
+.algunos-productos .card h3, 
+.algunos-productos .card p {
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    font-weight: bold;
 }
 
-.card:nth-child(3){
-    background-image: linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.5),
-        rgba(0, 0, 0, 0.5)
-    ), 
-    url("../image/zanahoriasOrganicas.jpg");
-}
-.card:nth-child(4){
-    background-image: linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.5),
-        rgba(0, 0, 0, 0.5)
-    ), 
-    url("../image/miel.jpg");
-}
-
-.card:nth-child(5){
-    background-image: linear-gradient(
-        0deg,
-        rgba(0, 0, 0, 0.5),
-        rgba(0, 0, 0, 0.5)
-    ), 
-    url("../image/quinoa.jpg");
-}
-
-.algunos-productos button{
+.algunos-productos button {
     margin-top: 15px;
     background-color: #2e8b57;
     border: none;
     color: #fff;
     padding: 10px 20px;
     border-radius: 5px;
+    font-weight: 600;
 }
 
+.algunos-productos button:hover {
+    background-color: #256d45;
+}
+
+/* --- CORRECCIÓN AQUÍ: IMÁGENES DE FONDO SOLO PARA EL HOME --- */
+/* Agregamos .algunos-productos antes de .card para que NO afecte al catálogo */
+
+.algunos-productos .card:nth-child(1) {
+    background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("/assets/image/manzanas-fuji.jpg");
+}
+.algunos-productos .card:nth-child(2) {
+    background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("/assets/image/milk-and-glass-scaled.jpg");
+}
+.algunos-productos .card:nth-child(3) {
+    background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("/assets/image/zanahoriasOrganicas.jpg");
+}
+.algunos-productos .card:nth-child(4) {
+    background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("/assets/image/miel.jpg");
+}
+.algunos-productos .card:nth-child(5) {
+    background-image: linear-gradient(0deg, rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("/assets/image/quinoa.jpg");
+}
+
+/* --- MEDIA QUERIES --- */
 @media (min-width: 720px) {
-    .informacion .aparte {
-        margin: 100px;
-        margin-bottom: -1%;
-        margin-top: 0%;
-        margin-left: 15.5%;
-    }
-
-    .aparte .button-c {
-        margin-left: 92%;
-    }
-
-    .algunos-productos .container h2{
-        width: 50%;
-        padding: 20px;
-        margin-left: 25%;
-    }
-
-    .algunos-productos .card{
-        width: 30%;
-        display: inline-flex;
-        margin: 0 1.5% 15px 1.5%;
-        margin-top: -50px;
-        justify-content: space-between;
-    }
-
-    .card:nth-child(3){
-        margin-right: 1.5%;
-        width: 400px;
-        height: 227px;
-    }
-
-    .card:nth-child(4){
-        margin: 0;
-    }
-    .informacion .container{
-        max-width: 1200px;
-        flex-direction: row;
-        justify-content: space-between;
-        height: auto;
-        margin: 10px 40px;
-    }
-
-    .informacion .container p{
-        margin-left: 1%;
-        margin-top: 50px;
-    }
-
-    .informacion .container img {
-        max-width: 60%;
-        margin: 0;
-        margin-left: 45%;
-    }
-
-    .informacion .aparte-navegacion{
-        margin-left: 73%;
-    }
-
-    .informacion .aparte .button-c{
-        margin-left: 4%;
-        margin-top: -2%;
-        width: 160px;
-        height: 40px;
-    }
-
-    .bienvenida img{
-        max-width: 200px;
+    .informacion .container {
+        /* Ajustes responsivos */
     }
 }
