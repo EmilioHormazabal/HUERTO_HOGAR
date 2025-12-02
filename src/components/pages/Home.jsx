@@ -7,12 +7,12 @@ const Home = () => {
             {/* --- HEADER / BIENVENIDA --- */}
             <header className="bienvenida text-center py-5">
                 <h1>Bienvenido</h1>
-                {/* Usamos la ruta a public/assets */}
+                {/* 1. LOGO: Usamos height: auto para que nunca se aplaste */}
                 <img 
                     src="/assets/image/Logo_Huerto_Hogar.jpg" 
                     alt="Imagen de HuertoHogar"
-                    className="mb-3"
-                    style={{ maxWidth: '200px' }}
+                    className="mb-3 img-fluid"
+                    style={{ maxWidth: '200px', height: 'auto' }}
                 />
                 <p>Productos frescos y naturales del campo chileno directo a tu hogar</p>
             </header>
@@ -21,7 +21,6 @@ const Home = () => {
             <section className="informacion container mb-5">
                 {/* Botones de Login/Registro */}
                 <div className="aparte-navegacion text-center mb-4">
-                    {/* Usamos Link en vez de a href */}
                     <Link to="/login" className="btn btn-outline-primary me-2">Inicio sesión</Link>
                     <Link to="/registro" className="btn btn-outline-success">Registro</Link>
                 </div>
@@ -38,8 +37,20 @@ const Home = () => {
                                 Nuestra <strong>visión</strong> es ser el líder en distribución de productos agrícolas naturales en Chile y
                                 expandirnos internacionalmente.
                             </p>
+                            
+                            {/* 2. PERSONAS: Estilo "Blindado" - objectFit: contain asegura que NO se estire */}
                             <div className="container text-center mt-3">
-                                <img src="/assets/image/personas.png" alt="personas trabajando en el campo" className="img-fluid rounded"/>
+                                <img 
+                                    src="/assets/image/personas.png" 
+                                    alt="personas trabajando en el campo" 
+                                    className="rounded"
+                                    style={{ 
+                                        width: '100%', 
+                                        maxWidth: '500px', 
+                                        height: '300px', 
+                                        objectFit: 'contain' 
+                                    }}
+                                />
                             </div>
                         </div>
                     </div>
@@ -117,9 +128,14 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* --- IMAGEN DE FONDO FINAL --- */}
+            {/* --- 3. TEXTURA FINAL --- */}
             <div className="text-center mt-4">
-                <img src="/assets/image/papel-textura.jpg" alt="textura" className="background-principal img-fluid w-100" style={{ maxHeight: '200px', objectFit: 'cover' }}/>
+                <img 
+                    src="/assets/image/papel-textura.jpg" 
+                    alt="textura" 
+                    className="img-fluid w-100" 
+                    style={{ height: '200px', objectFit: 'cover' }}
+                />
             </div>
         </main>
     );

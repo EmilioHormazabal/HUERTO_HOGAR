@@ -60,8 +60,8 @@ const Catalogo = () => {
                             <div className="card h-100 shadow-sm">
                                 {/* Imagen del producto */}
                                 <div className="card-img-top text-center bg-light py-4 display-4">
-                                    {prod.img ? (
-                                        <img src={prod.img} alt={prod.nombre} className="img-fluid" style={{maxHeight:'150px'}}/>
+                                    {prod.imagen ? (
+                                        <img src={prod.imagen} alt={prod.nombre} className="img-fluid" style={{maxHeight:'150px'}}/>
                                     ) : (
                                         <span>🍎</span>
                                     )}
