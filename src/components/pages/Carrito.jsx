@@ -1,10 +1,60 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useContext } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../../contexts/CartContext';
+import { UserContext } from '../../contexts/UserContext';
+import { addPurchase } from '../../services/firestoreService';
 
 const Carrito = () => {
     // Traemos todo lo necesario del contexto
     const { cart, removeFromCart, clearCart, total } = useCart();
+    const { user } = useContext(UserContext);
+    const navigate = useNavigate();
+
+    const handleConfirmPurchase = async () => {
+        if (!user) {
+            alert("Debes iniciar sesión para confirmar una compra.");
+            navigate("/login");
+            return;
+        }
+
+        if (cart.length === 0) {
+            alert("Tu carrito está vacío.");
+            return;
+        }
+
+        try {
+            // Preparar datos de la compra
+            const purchaseData = {
+                usuarioId: user.uid,
+                usuarioNombre: user.nombre,
+                usuarioCorreo: user.correo,
+                productos: cart.map(item => ({
+                    id: item.id,
+                    nombre: item.nombre,
+                    precio: item.precio,
+                    cantidad: item.quantity,
+                    subtotal: item.precio * item.quantity
+                })),
+                total: total,
+                estado: "confirmada"
+            };
+
+            // Guardar en Firestore
+            await addPurchase(purchaseData);
+
+            // Limpiar carrito
+            clearCart();
+
+            // Mostrar mensaje de éxito
+            alert("¡Tu compra se ha realizado exitosamente! 🎉");
+
+            // Redirigir a página de éxito
+            navigate("/compra-exitosa");
+        } catch (error) {
+            console.error("Error al confirmar compra:", error);
+            alert("Error al confirmar la compra. Inténtalo de nuevo.");
+        }
+    };
 
     if (cart.length === 0) {
         return (
@@ -77,10 +127,9 @@ const Carrito = () => {
                             <span className="text-success fw-bold">${total}</span>
                         </h4>
                         <hr />
-                        <button 
+                        <button
                             className="btn btn-primary w-100 mb-2"
-                            // Aquí iríamos al Checkout más adelante
-                            onClick={() => alert("¡Vamos a pagar! (Próximamente)")}
+                            onClick={handleConfirmPurchase}
                         >
                             Ir a Pagar 💳
                         </button>

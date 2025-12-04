@@ -112,3 +112,18 @@ export async function convertAllStocksToNumber(){
         throw error;
     }
 }
+
+// Función para agregar una compra
+export async function addPurchase(purchaseData){
+    try {
+        const docRef = await addDoc(collection(db, "compra"), {
+            ...purchaseData,
+            fechaCompra: new Date(),
+        });
+        console.log("Compra agregada con ID:", docRef.id);
+        return docRef;
+    } catch (error) {
+        console.log("Error al agregar compra: ", error);
+        throw error;
+    }
+}
