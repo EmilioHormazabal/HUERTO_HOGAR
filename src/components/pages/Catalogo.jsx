@@ -9,11 +9,17 @@ import { Link } from 'react-router-dom';
 
 const Catalogo = () => {
     const [productos, setProductos] = useState([]);
+    const [productosFiltrados, setProductosFiltrados] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [busqueda, setBusqueda] = useState('');
+    const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('Todas');
 
     // 2. EXTRAEMOS LA FUNCIÓN addToCart
     const { addToCart } = useCart();
     const { user } = useContext(UserContext);
+
+    // Extraer categorías únicas de los productos
+    const categorias = ['Todas', ...new Set(productos.map(prod => prod.categoria).filter(Boolean))];
 
     useEffect(() => {
         const obtenerProductos = async () => {
@@ -25,6 +31,7 @@ const Catalogo = () => {
                     ...doc.data()
                 }));
                 setProductos(listaProductos);
+                setProductosFiltrados(listaProductos);
                 setLoading(false);
             } catch (error) {
                 console.error("Error conectando a Firebase:", error);
@@ -34,17 +41,63 @@ const Catalogo = () => {
         obtenerProductos();
     }, []);
 
+    // Filtrar productos cuando cambie la búsqueda o categoría
+    useEffect(() => {
+        let filtrados = productos;
+
+        // Filtrar por búsqueda
+        if (busqueda.trim()) {
+            filtrados = filtrados.filter(prod =>
+                (prod.nombre && prod.nombre.toLowerCase().includes(busqueda.toLowerCase())) ||
+                (prod.descripcion && prod.descripcion.toLowerCase().includes(busqueda.toLowerCase()))
+            );
+        }
+
+        // Filtrar por categoría
+        if (categoriaSeleccionada !== 'Todas') {
+            filtrados = filtrados.filter(prod => prod.categoria && prod.categoria === categoriaSeleccionada);
+        }
+
+        setProductosFiltrados(filtrados);
+    }, [productos, busqueda, categoriaSeleccionada]);
+
     if (loading) return <div className="container py-5 text-center"><h2>Cargando... ⏳</h2></div>;
 
     return (
         <div className="container py-5">
             <h2 className="text-center mb-4">Nuestros Productos</h2>
-            
-            {productos.length === 0 ? (
-                <div className="alert alert-warning text-center">No hay productos.</div>
+
+            {/* Barra de búsqueda y filtros */}
+            <div className="row mb-4">
+                <div className="col-md-6">
+                    <input
+                        type="text"
+                        className="form-control"
+                        placeholder="Buscar productos..."
+                        value={busqueda}
+                        onChange={(e) => setBusqueda(e.target.value)}
+                    />
+                </div>
+                <div className="col-md-6">
+                    <select
+                        className="form-select"
+                        value={categoriaSeleccionada}
+                        onChange={(e) => setCategoriaSeleccionada(e.target.value)}
+                    >
+                        {categorias.map(cat => (
+                            <option key={cat} value={cat}>{cat}</option>
+                        ))}
+                    </select>
+                </div>
+            </div>
+
+            {productosFiltrados.length === 0 ? (
+                <div className="alert alert-warning text-center">
+                    {productos.length === 0 ? "No hay productos." : "No se encontraron productos con los filtros aplicados."}
+                </div>
             ) : (
                 <div className="row">
-                    {productos.map((prod) => (
+                    {productosFiltrados.map((prod) => (
                         <div className="col-md-3 mb-4" key={prod.id}>
                             <div className="card h-100 shadow-sm">
                                 <div className="card-img-top text-center bg-light py-4 display-4">
