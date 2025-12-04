@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useContext } from 'react';
 import { collection, getDocs } from "firebase/firestore";
-import { db, addProduct, updateProduct, deleteProduct } from "../../services/firestoreService";
+import { db, addProduct, updateProduct, deleteProduct, convertAllStocksToNumber } from "../../services/firestoreService";
 import { UserContext } from "../../contexts/UserContext";
 import Input from "../atoms/Input";
 import Button from "../atoms/Button";
@@ -19,6 +19,7 @@ const GestionProductos = () => {
         imagen: ''
     });
     const [message, setMessage] = useState('');
+    const [convertingStocks, setConvertingStocks] = useState(false);
 
     useEffect(() => {
         if (user?.rol === 'admin') {
@@ -148,12 +149,35 @@ const GestionProductos = () => {
                             <div className="card-body p-4">
                                 <div className="d-flex justify-content-between align-items-center mb-4">
                                     <h3>Productos</h3>
-                                    <Button
-                                        onClick={() => setShowForm(!showForm)}
-                                        className="btn btn-success"
-                                    >
-                                        {showForm ? 'Cancelar' : '+ Nuevo Producto'}
-                                    </Button>
+                                    <div>
+                                        <Button
+                                            onClick={async () => {
+                                                if (window.confirm('¿Convertir todos los stocks de string a number? Esto actualizará todos los productos existentes.')) {
+                                                    setConvertingStocks(true);
+                                                    try {
+                                                        const convertedCount = await convertAllStocksToNumber();
+                                                        setMessage(`¡Convertidos ${convertedCount} stocks de string a number!`);
+                                                        obtenerProductos();
+                                                    } catch (error) {
+                                                        setMessage('Error al convertir stocks');
+                                                    } finally {
+                                                        setConvertingStocks(false);
+                                                    }
+                                                    setTimeout(() => setMessage(''), 5000);
+                                                }
+                                            }}
+                                            className="btn btn-info me-2"
+                                            disabled={convertingStocks}
+                                        >
+                                            {convertingStocks ? 'Convirtiendo...' : '🔄 Convertir Stocks'}
+                                        </Button>
+                                        <Button
+                                            onClick={() => setShowForm(!showForm)}
+                                            className="btn btn-success"
+                                        >
+                                            {showForm ? 'Cancelar' : '+ Nuevo Producto'}
+                                        </Button>
+                                    </div>
                                 </div>
 
                                 {message && (

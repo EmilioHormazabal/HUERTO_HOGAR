@@ -77,3 +77,38 @@ export async function updateUser(userId, userData){
         throw error;
     }
 }
+
+// Función para convertir todos los stocks de string a number
+export async function convertAllStocksToNumber(){
+    try {
+        const productosCollection = collection(db, "producto");
+        const querySnapshot = await getDocs(productosCollection);
+
+        const updatePromises = [];
+        querySnapshot.forEach((document) => {
+            const productData = document.data();
+            const currentStock = productData.stock;
+
+            // Si el stock es string, convertirlo a number
+            if (typeof currentStock === 'string') {
+                const numericStock = parseInt(currentStock, 10);
+                if (!isNaN(numericStock)) {
+                    const docRef = doc(db, "producto", document.id);
+                    updatePromises.push(
+                        updateDoc(docRef, {
+                            stock: numericStock,
+                            updateAt: new Date(),
+                        })
+                    );
+                }
+            }
+        });
+
+        await Promise.all(updatePromises);
+        console.log(`Convertidos ${updatePromises.length} stocks de string a number`);
+        return updatePromises.length;
+    } catch (error) {
+        console.log("Error al convertir stocks: ", error);
+        throw error;
+    }
+}
