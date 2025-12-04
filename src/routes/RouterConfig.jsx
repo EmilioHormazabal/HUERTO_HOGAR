@@ -4,6 +4,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 // Tus imports siguen igual
 import Home from "../components/pages/Home";
+import Login from "../components/pages/Login";
+import Registro from "../components/pages/Registro";
 import PerfilAdmin from "../components/pages/PerfilAdmin";
 import PerfilCliente from "../components/pages/PerfilCliente";
 import Header from "../components/organisms/Header";
@@ -15,7 +17,7 @@ import CompraExitosa from "../components/pages/CompraExitosa";
 import ErrorPago from "../components/pages/ErrorPago";
 
 // Importa tu nueva página de Nosotros (asegúrate de haber creado el archivo en el paso anterior)
-import Nosotros from "../components/pages/Nosotros"; 
+import Nosotros from "../components/pages/Nosotros";
 
 const RouterConfig = () => {
     return (
@@ -28,6 +30,8 @@ const RouterConfig = () => {
             <Routes>
                 {/* 4. component={X} ahora es element={<X />} */}
                 <Route path="/" element={<Home />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/registro" element={<Registro />} />
                 <Route path="/perfil-admin" element={<PerfilAdmin />} />
                 <Route path="/perfil-cliente" element={<PerfilCliente />} />
                 <Route path="/catalogo" element={<Catalogo />} />
