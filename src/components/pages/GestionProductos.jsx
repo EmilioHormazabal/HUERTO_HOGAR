@@ -43,9 +43,10 @@ const GestionProductos = () => {
     };
 
     const handleInputChange = (e) => {
+        const { id, value } = e.target;
         setFormData({
             ...formData,
-            [e.target.id]: e.target.value
+            [id]: id === 'stock' || id === 'precio' ? Number(value) : value
         });
     };
 
