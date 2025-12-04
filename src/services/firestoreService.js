@@ -61,3 +61,19 @@ export async function deleteProduct(productId){
         throw error;
     }
 }
+
+// Función para actualizar datos del usuario
+export async function updateUser(userId, userData){
+    try {
+        const docRef = doc(db, "usuario", userId);
+        await updateDoc(docRef, {
+            ...userData,
+            updateAt: new Date(),
+        });
+        console.log("Usuario actualizado con ID:", userId);
+        return docRef;
+    } catch (error) {
+        console.log("Error al actualizar usuario: ", error);
+        throw error;
+    }
+}
