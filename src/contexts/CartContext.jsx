@@ -48,6 +48,28 @@ export const CartProvider = ({ children }) => {
         setCart(prevCart => prevCart.filter(item => item.id !== productId));
     };
 
+    // Aumentar cantidad de un producto
+    const increaseQuantity = (productId) => {
+        setCart((prevCart) =>
+            prevCart.map(item =>
+                item.id === productId
+                    ? { ...item, quantity: (item.quantity || 1) + 1 }
+                    : item
+            )
+        );
+    };
+
+    // Disminuir cantidad de un producto
+    const decreaseQuantity = (productId) => {
+        setCart((prevCart) =>
+            prevCart.map(item =>
+                item.id === productId && item.quantity > 1
+                    ? { ...item, quantity: item.quantity - 1 }
+                    : item
+            )
+        );
+    };
+
     // Vaciar todo el carrito
     const clearCart = () => setCart([]);
 
@@ -58,11 +80,13 @@ export const CartProvider = ({ children }) => {
     const totalItems = cart.reduce((acc, item) => acc + (item.quantity || 1), 0);
 
     return (
-        <CartContext.Provider value={{ 
-            cart, 
-            addToCart, 
-            removeFromCart, 
-            clearCart, 
+        <CartContext.Provider value={{
+            cart,
+            addToCart,
+            increaseQuantity,
+            decreaseQuantity,
+            removeFromCart,
+            clearCart,
             total,
             totalItems
         }}>

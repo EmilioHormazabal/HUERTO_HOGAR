@@ -127,3 +127,34 @@ export async function addPurchase(purchaseData){
         throw error;
     }
 }
+
+// Función para actualizar el stock después de una compra
+export async function updateStockAfterPurchase(cartItems){
+    try {
+        const updatePromises = cartItems.map(async (item) => {
+            const productRef = doc(db, "producto", item.id);
+
+            // Obtener el stock actual del producto
+            const productDoc = await getDocs(collection(db, "producto"));
+            const productData = productDoc.docs.find(doc => doc.id === item.id)?.data();
+
+            if (productData && productData.stock !== undefined) {
+                const currentStock = parseInt(productData.stock, 10);
+                const newStock = Math.max(0, currentStock - item.quantity); // No permitir stock negativo
+
+                await updateDoc(productRef, {
+                    stock: newStock,
+                    updateAt: new Date(),
+                });
+
+                console.log(`Stock actualizado para ${item.nombre}: ${currentStock} -> ${newStock}`);
+            }
+        });
+
+        await Promise.all(updatePromises);
+        console.log("Stocks actualizados exitosamente");
+    } catch (error) {
+        console.log("Error al actualizar stocks: ", error);
+        throw error;
+    }
+}

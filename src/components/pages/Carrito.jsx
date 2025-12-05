@@ -2,11 +2,11 @@ import React, { useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../../contexts/CartContext';
 import { UserContext } from '../../contexts/UserContext';
-import { addPurchase } from '../../services/firestoreService';
+import { addPurchase, updateStockAfterPurchase } from '../../services/firestoreService';
 
 const Carrito = () => {
     // Traemos todo lo necesario del contexto
-    const { cart, removeFromCart, clearCart, total } = useCart();
+    const { cart, removeFromCart, clearCart, increaseQuantity, decreaseQuantity, total } = useCart();
     const { user } = useContext(UserContext);
     const navigate = useNavigate();
 
@@ -41,6 +41,9 @@ const Carrito = () => {
 
             // Guardar en Firestore
             await addPurchase(purchaseData);
+
+            // Actualizar stock de productos
+            await updateStockAfterPurchase(cart);
 
             // Limpiar carrito
             clearCart();
@@ -102,7 +105,24 @@ const Carrito = () => {
                                     </div>
                                 </td>
                                 <td>${item.precio}</td>
-                                <td>{item.quantity}</td>
+                                <td>
+                                    <div className="d-flex align-items-center justify-content-center">
+                                        <button
+                                            className="btn btn-outline-secondary btn-sm me-2"
+                                            onClick={() => decreaseQuantity(item.id)}
+                                            disabled={item.quantity <= 1}
+                                        >
+                                            ➖
+                                        </button>
+                                        <span className="fw-bold mx-2">{item.quantity}</span>
+                                        <button
+                                            className="btn btn-outline-secondary btn-sm ms-2"
+                                            onClick={() => increaseQuantity(item.id)}
+                                        >
+                                            ➕
+                                        </button>
+                                    </div>
+                                </td>
                                 <td><strong>${item.precio * item.quantity}</strong></td>
                                 <td>
                                     <button 
