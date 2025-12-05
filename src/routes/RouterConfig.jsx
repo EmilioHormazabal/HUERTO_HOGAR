@@ -40,6 +40,7 @@ function App() {
                             <Route path="/perfil-admin" element={<PerfilAdmin />} />
                             <Route path="/perfil-cliente" element={<PerfilCliente />} />
                             <Route path="/gestion-productos" element={<GestionProductos />} />
+                            <Route path="/producto/:id" element={<ProductoDetalle />} />
                         </Routes>
                         <Footer />
                     </div>
