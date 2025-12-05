@@ -5,16 +5,31 @@ const Home = () => {
     return (
         <main>
             {/* --- HEADER / BIENVENIDA --- */}
-            <header className="bienvenida text-center py-5">
-                <h1>Bienvenido</h1>
-                {/* 1. LOGO: Usamos height: auto para que nunca se aplaste */}
-                <img 
-                    src="/assets/image/Logo_Huerto_Hogar.jpg" 
-                    alt="Imagen de HuertoHogar"
-                    className="mb-3 img-fluid"
-                    style={{ maxWidth: '200px', height: 'auto' }}
-                />
-                <p>Productos frescos y naturales del campo chileno directo a tu hogar</p>
+            <header className="bienvenida text-center py-5" style={{ position: 'relative' }}>
+                {/* Textura de papel como fondo del logo con 50% opacidad */}
+                <div style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    backgroundImage: 'url(/assets/image/papel-textura.jpg)',
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    opacity: 0.5,
+                    zIndex: 1
+                }}></div>
+                <div style={{ position: 'relative', zIndex: 2 }}>
+                    <h1>Bienvenido</h1>
+                    {/* 1. LOGO: Usamos height: auto para que nunca se aplaste */}
+                    <img
+                        src="/assets/image/Logo_Huerto_Hogar.jpg"
+                        alt="Imagen de HuertoHogar"
+                        className="mb-3 img-fluid"
+                        style={{ maxWidth: '200px', height: 'auto' }}
+                    />
+                    <p>Productos frescos y naturales del campo chileno directo a tu hogar</p>
+                </div>
             </header>
 
             {/* --- SECCIÓN INFORMACIÓN Y BOTONES --- */}
@@ -24,8 +39,11 @@ const Home = () => {
                     <Link to="/login" className="btn btn-outline-primary me-2">Inicio sesión</Link>
                     <Link to="/registro" className="btn btn-outline-success">Registro</Link>
                 </div>
+            </section>
 
-                <div className="aparte row align-items-center">
+            {/* --- SECCIÓN DESCRIPCIÓN E IMAGEN --- */}
+            <section className="descripcion container mb-5">
+                <div className="row justify-content-center">
                     <div className="col-md-8">
                         <div className="container">
                             <p>
@@ -37,34 +55,34 @@ const Home = () => {
                                 Nuestra <strong>visión</strong> es ser el líder en distribución de productos agrícolas naturales en Chile y
                                 expandirnos internacionalmente.
                             </p>
-                            
+
                             {/* 2. PERSONAS: Estilo "Blindado" - objectFit: contain asegura que NO se estire */}
                             <div className="container text-center mt-3">
-                                <img 
-                                    src="/assets/image/personas.png" 
-                                    alt="personas trabajando en el campo" 
+                                <img
+                                    src="/assets/image/personas.png"
+                                    alt="personas trabajando en el campo"
                                     className="rounded"
-                                    style={{ 
-                                        width: '100%', 
-                                        maxWidth: '500px', 
-                                        height: '300px', 
-                                        objectFit: 'contain' 
+                                    style={{
+                                        width: '100%',
+                                        maxWidth: '500px',
+                                        height: '300px',
+                                        objectFit: 'contain'
                                     }}
                                 />
                             </div>
-                        </div>
-                    </div>
 
-                    {/* Botón de Comprar */}
-                    <div className="col-md-4 text-center mt-3 mt-md-0">
-                        <Link to="/catalogo" style={{ textDecoration: 'none' }}>
-                            <div className="button-c d-inline-block">
-                                <div className="button-wrapper btn btn-success btn-lg">
-                                    <div className="text d-inline me-2">Comprar</div>
-                                    <span className="icon">🛒</span>
-                                </div>
+                            {/* Botón de Comprar bajo la imagen grande */}
+                            <div className="text-center mt-4">
+                                <Link to="/catalogo" style={{ textDecoration: 'none' }}>
+                                    <div className="button-c d-inline-block">
+                                        <div className="button-wrapper btn btn-success btn-lg">
+                                            <div className="text d-inline me-2">Comprar</div>
+                                            <span className="icon">🛒</span>
+                                        </div>
+                                    </div>
+                                </Link>
                             </div>
-                        </Link>
+                        </div>
                     </div>
                 </div>
             </section>
