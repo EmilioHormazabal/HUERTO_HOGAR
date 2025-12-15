@@ -10,7 +10,7 @@ import CompraExitosa from "../components/pages/CompraExitosa";
 import ErrorPago from "../components/pages/ErrorPago";
 import Login from "../components/pages/Login";
 import Registro from "../components/pages/Registro";
-
+import Contacto from "../components/pages/Contacto";
 // Importa tu nueva página de Nosotros (asegúrate de haber creado el archivo en el paso anterior)
 import Nosotros from "../components/pages/Nosotros";
 import GestionProductos from "../components/pages/GestionProductos";
@@ -41,6 +41,7 @@ function App() {
                             <Route path="/perfil-cliente" element={<PerfilCliente />} />
                             <Route path="/gestion-productos" element={<GestionProductos />} />
                             <Route path="/producto/:id" element={<ProductoDetalle />} />
+                            <Route path="/contacto" element={<Contacto />} />
                         </Routes>
                         <Footer />
                     </div>

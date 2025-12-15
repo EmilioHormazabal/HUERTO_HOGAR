@@ -10,7 +10,7 @@ const Carrito = () => {
     const { user } = useContext(UserContext);
     const navigate = useNavigate();
 
-    const handleConfirmPurchase = async () => {
+    const handleConfirmPurchase = () => {
         if (!user) {
             alert("Debes iniciar sesión para confirmar una compra.");
             navigate("/login");
@@ -22,41 +22,11 @@ const Carrito = () => {
             return;
         }
 
-        try {
-            // Preparar datos de la compra
-            const purchaseData = {
-                usuarioId: user.uid,
-                usuarioNombre: user.nombre,
-                usuarioCorreo: user.correo,
-                productos: cart.map(item => ({
-                    id: item.id,
-                    nombre: item.nombre,
-                    precio: item.precio,
-                    cantidad: item.quantity,
-                    subtotal: item.precio * item.quantity
-                })),
-                total: total,
-                estado: "confirmada"
-            };
+        // Guardar carrito en localStorage para que Checkout lo cargue
+        localStorage.setItem('carrito', JSON.stringify(cart));
 
-            // Guardar en Firestore
-            await addPurchase(purchaseData);
-
-            // Actualizar stock de productos
-            await updateStockAfterPurchase(cart);
-
-            // Limpiar carrito
-            clearCart();
-
-            // Mostrar mensaje de éxito
-            alert("¡Tu compra se ha realizado exitosamente! 🎉");
-
-            // Redirigir a página de éxito
-            navigate("/compra-exitosa");
-        } catch (error) {
-            console.error("Error al confirmar compra:", error);
-            alert("Error al confirmar la compra. Inténtalo de nuevo.");
-        }
+        // Redirigir a checkout
+        navigate("/checkout");
     };
 
     if (cart.length === 0) {

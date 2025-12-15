@@ -36,10 +36,12 @@ const Header = () => {
             <nav>
                 <Link to="/" style={linkStyle}>Inicio</Link>
                 <Link to="/catalogo" style={linkStyle}>Catálogo</Link>
-                
+                <Link to="/contacto" style={linkStyle}>Contacto</Link>
+                <Link to="/nosotros" style={linkStyle}>Nosotros</Link>
+
                 {/* Enlace al Carrito con Contador Dinámico */}
                 <Link to="/carrito" style={linkStyle}>
-                    🛒 Carrito 
+                    🛒 Carrito
                     {totalItems > 0 && (
                         <span className="badge bg-success ms-2" style={{ fontSize: '0.8rem' }}>
                             {totalItems}

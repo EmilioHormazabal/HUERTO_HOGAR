@@ -129,7 +129,7 @@ const Checkout = () => {
                     id: docRef.id
                 }));
 
-                navigate(`/exito?orden=${compra.numeroOrden}&id=${docRef.id}`);
+                navigate('/compra-exitosa');
             } else {
                 // PAGO FALLIDO - Actualizar estado en Firestore
                 await updateDoc(doc(db, 'compras', docRef.id), {
@@ -182,7 +182,7 @@ const Checkout = () => {
                     className="btn-ir-catalogo"
                     onClick={() => navigate('/carrito')}
                 >
-                    Volver al Carrito
+                    Ver Compra Exitosa
                 </button>
             </div>
         );
@@ -351,6 +351,7 @@ const Checkout = () => {
                     {procesando ? '⏳ Procesando pago...' : `💳 Pagar Ahora: $${calcularTotal().toLocaleString('es-CL')}`}
                 </button>
             </div>
+            <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundImage: 'url(/assets/image/papel-textura.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.5, zIndex: -1, height:"100vh", width:"100vw" }}></div>
         </div>
     );
 };

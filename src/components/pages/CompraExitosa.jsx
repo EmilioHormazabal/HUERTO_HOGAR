@@ -181,6 +181,24 @@ const CompraExitosa = () => {
                 </table>
             </div>
 
+            {/* Hora de Compra */}
+            <div className="hora-compra-container">
+                <div className="hora-compra">
+                    <span className="hora-text">Hora de Compra: </span>
+                    <span className="hora-valor">
+                        {compra.fecha ? new Date(compra.fecha).toLocaleString('es-CL') : 'No disponible'}
+                    </span>
+                </div>
+            </div>
+
+            {/* Descuentos (Placeholder para integración futura) */}
+            <div className="descuentos-container">
+                <div className="descuentos">
+                    <span className="descuentos-text">Descuentos: $</span>
+                    <span className="descuentos-valor">0</span>
+                </div>
+            </div>
+
             {/* Total Pagado */}
             <div className="total-pagado-container">
                 <div className="total-pagado">
@@ -206,6 +224,7 @@ const CompraExitosa = () => {
                     Enviar Boleta por Email
                 </button>
             </div>
+            <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundImage: 'url(/assets/image/papel-textura.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.5, zIndex: -1, height:"100vh", width:"100vw" }}></div>
         </div>
     );
 };
