@@ -15,6 +15,7 @@ import Contacto from "../components/pages/Contacto";
 import Nosotros from "../components/pages/Nosotros";
 import GestionProductos from "../components/pages/GestionProductos";
 import ProductoDetalle from "../components/pages/ProductoDetalle";
+import HistorialCompras from "../components/pages/HistorialCompras";
 
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { UserProvider } from "../contexts/UserContext";
@@ -42,6 +43,7 @@ function App() {
                             <Route path="/gestion-productos" element={<GestionProductos />} />
                             <Route path="/producto/:id" element={<ProductoDetalle />} />
                             <Route path="/contacto" element={<Contacto />} />
+                            <Route path="/historial-compras" element={<HistorialCompras />} />
                         </Routes>
                         <Footer />
                     </div>

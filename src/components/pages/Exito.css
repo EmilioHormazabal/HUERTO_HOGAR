@@ -189,7 +189,8 @@ section {
 }
 
 .btn-imprimir-pdf,
-.btn-enviar-email {
+.btn-enviar-email,
+.btn-volver-inicio {
     background: linear-gradient(135deg, #a76128 0%, #a76128 100%);
     color: white;
     border: none;
