@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación API - Swagger</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 600px; width: 100%; text-align: center; }
+        h1 { color: #333; margin-bottom: 1rem; }
+        p { color: #666; margin-bottom: 2rem; line-height: 1.5; }
+        .btn { display: inline-block; padding: 12px 24px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color 0.3s; }
+        .btn-primary { background-color: #85ea2d; color: #1a4d05; } /* Color verde huerto */
+        .btn-primary:hover { background-color: #76d626; }
+        .btn-secondary { background-color: #49cc90; color: white; } /* Color Swagger */
+        .btn-secondary:hover { background-color: #3fae7a; }
+        .steps { text-align: left; background: #f9f9f9; padding: 15px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #eee; }
+        .steps ol { margin: 0; padding-left: 20px; }
+        .steps li { margin-bottom: 8px; color: #555; }
+        #status { margin-top: 15px; font-size: 14px; min-height: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+        .footer { margin-top: 20px; font-size: 12px; color: #999; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Documentación API REST</h1>
+        <p>Este proyecto utiliza una especificación OpenAPI 3.0 para documentar los servicios simulados de Firebase. Debido a las restricciones de hosting estático, utilizamos Swagger Editor externo.</p>
+
+        <div class="steps">
+            <strong>Instrucciones para visualizar la documentación:</strong>
+            <ol>
+                <li>Haz clic en el botón <b>"1. Copiar YAML"</b> para cargar la definición de la API en tu portapapeles.</li>
+                <li>Haz clic en <b>"2. Abrir Swagger Editor"</b> para ir al visor oficial.</li>
+                <li>En la página que se abre, <b>borra todo el contenido</b> del panel izquierdo.</li>
+                <li>Pega (Ctrl+V) el contenido que acabas de copiar.</li>
+                <li>¡Listo! Verás la documentación interactiva a la derecha.</li>
+            </ol>
+        </div>
+
+        <button class="btn btn-primary" onclick="copiarYaml()">1. Copiar YAML</button>
+        <button class="btn btn-secondary" onclick="abrirEditor()">2. Abrir Swagger Editor</button>
+
+        <div id="status"></div>
+
+        <div class="footer">
+            Huerto Hogar - Desarrollo Fullstack II
+        </div>
+    </div>
+
+    <script>
+        async function copiarYaml() {
+            const status = document.getElementById('status');
+            status.textContent = 'Cargando archivo...';
+            status.className = '';
+
+            try {
+                // Intentamos leer el archivo openapi.yaml que debe estar en la misma carpeta
+                // Agregamos un timestamp para evitar el caché del navegador
+                const response = await fetch('./openapi.yaml?t=' + new Date().getTime());
+
+                if (!response.ok) {
+                    throw new Error(`No se encontró el archivo openapi.yaml (Status: ${response.status})`);
+                }
+
+                const text = await response.text();
+
+                // Copiar al portapapeles
+                await navigator.clipboard.writeText(text);
+
+                status.textContent = '¡YAML copiado al portapapeles correctamente! Ahora ve al paso 2.';
+                status.className = 'success';
+            } catch (err) {
+                console.error('Error:', err);
+                status.textContent = 'Error al copiar: ' + err.message + '. Intenta abrir openapi.yaml manualmente.';
+                status.className = 'error';
+            }
+        }
+
+        function abrirEditor() {
+            window.open('https://editor.swagger.io/', '_blank');
+        }
+    </script>
+</body>
+</html>
