@@ -5,7 +5,5 @@
  firebase deploy
 */
 
-/*
-npm i --save-dev jasmine jasmine-core karma karma-jasmine karma-chrome-launcher karma-webpack webpack
-Este comando instala las dependencias para configurar pruebas unitarias en el proyecto
-*/
+
+npm install --save-dev karma-spec-reporter karma-mocha-reporter karma-jasmine-html-reporter
