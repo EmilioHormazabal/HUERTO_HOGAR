@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useCart } from '../../contexts/CartContext';
+import { savePurchase } from '../../services/purchaseService';
 import './Exito.css';
 
 /**
@@ -10,6 +12,7 @@ const CompraExitosa = () => {
     const [compra, setCompra] = useState(null);
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
+    const { clearCart } = useCart();
 
     useEffect(() => {
         const ultimaCompra = JSON.parse(localStorage.getItem('ultimaCompra'));
@@ -20,7 +23,20 @@ const CompraExitosa = () => {
         }
 
         setCompra(ultimaCompra);
-    }, [navigate]);
+
+        // Guardar la compra en el historial del cliente
+        const purchaseToSave = {
+            ...ultimaCompra,
+            idUsuario: ultimaCompra.cliente.correo, // Usar el correo como identificador único del usuario
+            estado: 'completada'
+        };
+        savePurchase(purchaseToSave);
+
+        // Limpiar el carrito al abandonar la página para evitar duplicados
+        return () => {
+            clearCart();
+        };
+    }, [navigate, clearCart]);
 
     /**
      * Simula la impresión de la boleta en PDF
@@ -222,6 +238,15 @@ const CompraExitosa = () => {
                     onClick={enviarBoletaEmail}
                 >
                     Enviar Boleta por Email
+                </button>
+                <button
+                    className="btn-volver-inicio"
+                    onClick={() => {
+                        clearCart();
+                        navigate('/');
+                    }}
+                >
+                    Volver a Inicio
                 </button>
             </div>
             <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundImage: 'url(/assets/image/papel-textura.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.5, zIndex: -1, height:"100vh", width:"100vw" }}></div>

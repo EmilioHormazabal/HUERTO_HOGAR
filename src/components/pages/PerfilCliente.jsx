@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { auth } from "../../config/firebase";
 import { UserContext } from "../../contexts/UserContext";
+
 import Input from "../atoms/Input";
 import Button from "../atoms/Button";
 
@@ -15,6 +16,7 @@ const PerfilCliente = () => {
         correo: ''
     });
     const [message, setMessage] = useState('');
+
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -91,11 +93,11 @@ const PerfilCliente = () => {
             </header>
 
             {/* Perfil del cliente */}
-            <section className="informacion container mb-5">
+            <section className="informacion container-sm mb-5">
                 <div className="row justify-content-center">
-                    <div className="col-md-6">
-                        <div className="card shadow-sm">
-                            <div className="card-body p-4">
+                    <div className="col-md-4">
+                        <div className="card">
+                            <div className="card-body p-2">
                                 <h3 className="card-title text-center mb-4">Información Personal</h3>
 
                                 {message && (
@@ -106,10 +108,16 @@ const PerfilCliente = () => {
 
                                 {!editing ? (
                                     <div className="mb-4">
-                                        <p><strong>Nombre:</strong> {user.nombre}</p>
-                                        <p><strong>RUT:</strong> {user.rut}</p>
-                                        <p><strong>Correo:</strong> {user.correo}</p>
-                                        <p><strong>Rol:</strong> {user.rol === 'admin' ? 'Administrador' : 'Cliente'}</p>
+                                        <dl className="row">
+                                            <dt className="col-sm-3">Nombre:</dt>
+                                            <dd className="col-sm-9">{user.nombre}</dd>
+                                            <dt className="col-sm-3">RUT:</dt>
+                                            <dd className="col-sm-9">{user.rut}</dd>
+                                            <dt className="col-sm-3">Correo:</dt>
+                                            <dd className="col-sm-9">{user.correo}</dd>
+                                            <dt className="col-sm-3">Rol:</dt>
+                                            <dd className="col-sm-9">{user.rol === 'admin' ? 'Administrador' : 'Cliente'}</dd>
+                                        </dl>
                                         <Button
                                             onClick={() => setEditing(true)}
                                             className="btn btn-primary"
@@ -184,15 +192,25 @@ const PerfilCliente = () => {
                 </div>
             </section>
 
-            {/* Textura final como en Home */}
-            <div className="text-center mt-4">
-                <img
-                    src="/assets/image/papel-textura.jpg"
-                    alt="textura"
-                    className="img-fluid w-100"
-                    style={{ height: '200px', objectFit: 'cover' }}
-                />
-            </div>
+            {/* Historial de Compras */}
+            <section className="historial-compras container mb-4" style={{paddingBlock: "30px"}}>
+                <div className="row justify-content-center">
+                    <div className="col-md-4">
+                            <div className="card-body p-2 text-center">
+                                <h3 className="card-title mb-4">Historial de Compras</h3>
+                                <p className="mb-4">Revisa todas tus boletas de compra completas</p>
+                                <Button
+                                    onClick={() => navigate('/historial-compras')}
+                                    className="btn btn-success btn-lg"
+                                >
+                                    Ver Historial de Compras
+                                </Button>
+                            </div>
+                    </div>
+                </div>
+            </section>
+
+            <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundImage: 'url(/assets/image/papel-textura.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.5, zIndex: -1, height:"100vh", width:"100vw" }}></div>
         </main>
     );
 };
