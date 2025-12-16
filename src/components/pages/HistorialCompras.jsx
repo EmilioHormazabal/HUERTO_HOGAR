@@ -2,6 +2,7 @@ import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserContext } from '../../contexts/UserContext';
 import { getUserPurchases } from '../../services/purchaseService';
+import jsPDF from 'jspdf';
 import './Exito.css'; // Reutilizar estilos de CompraExitosa
 
 /**
@@ -34,18 +35,162 @@ const HistorialCompras = () => {
     }, [user, navigate]);
 
     /**
-     * Simula la impresión de la boleta en PDF
+     * Genera y descarga la boleta en PDF
      */
     const imprimirBoletaPDF = (compra) => {
-        alert(`Generando boleta en PDF para la orden ${compra.numeroOrden}...\nLa descarga comenzará en breve.`);
-        // En una implementación real, aquí se generaría el PDF
+        try {
+            const doc = new jsPDF();
+
+            // Configuración de colores y fuentes
+            const primaryColor = [139, 69, 19]; // Marrón para Huerto Hogar
+            const secondaryColor = [100, 100, 100]; // Gris para texto secundario
+
+            // Encabezado - Logo y nombre de la empresa
+            doc.setFontSize(24);
+            doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+            doc.text('HUERTO HOGAR', 105, 25, { align: 'center' });
+
+            doc.setFontSize(12);
+            doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+            doc.text('Productos Orgánicos y Frescos', 105, 35, { align: 'center' });
+            doc.text('Venta de alimentos naturales y saludables', 105, 42, { align: 'center' });
+
+            // Línea separadora
+            doc.setDrawColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+            doc.setLineWidth(0.5);
+            doc.line(20, 50, 190, 50);
+
+            // Información de la boleta
+            doc.setFontSize(16);
+            doc.setTextColor(0, 0, 0);
+            doc.text('BOLETA ELECTRÓNICA', 105, 65, { align: 'center' });
+
+            doc.setFontSize(10);
+            doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+            doc.text(`N° Orden: ${compra.numeroOrden}`, 20, 80);
+            doc.text(`Fecha: ${compra.fecha ? new Date(compra.fecha).toLocaleDateString('es-CL') : 'N/A'}`, 20, 87);
+            doc.text(`Estado: ${compra.estado === 'completada' ? 'Completada' : 'Pendiente'}`, 20, 94);
+
+            // Información del cliente
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+            doc.text('DATOS DEL CLIENTE', 20, 110);
+
+            doc.setFontSize(10);
+            doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+            doc.text(`Nombre: ${compra.cliente?.nombre || 'N/A'}`, 20, 120);
+            doc.text(`RUT: ${compra.cliente?.rut || 'N/A'}`, 20, 127);
+            doc.text(`Email: ${compra.cliente?.correo || 'N/A'}`, 20, 134);
+
+            // Tabla de productos
+            doc.setFontSize(12);
+            doc.setTextColor(0, 0, 0);
+            doc.text('DETALLE DE PRODUCTOS', 20, 150);
+
+            // Encabezados de tabla
+            doc.setFontSize(9);
+            doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+            doc.text('Producto', 20, 165);
+            doc.text('Cant.', 120, 165);
+            doc.text('Precio', 140, 165);
+            doc.text('Total', 165, 165);
+
+            // Línea bajo encabezados
+            doc.line(20, 168, 190, 168);
+
+            // Productos
+            let yPosition = 175;
+            let subtotal = 0;
+
+            if (compra.productos && compra.productos.length > 0) {
+                compra.productos.forEach((producto, index) => {
+                    if (yPosition > 250) { // Nueva página si es necesario
+                        doc.addPage();
+                        yPosition = 30;
+                    }
+
+                    const cantidad = producto.cantidad || 1;
+                    const precio = producto.precio || 0;
+                    const totalProducto = cantidad * precio;
+                    subtotal += totalProducto;
+
+                    doc.setFontSize(8);
+                    doc.setTextColor(0, 0, 0);
+
+                    // Nombre del producto (truncado si es muy largo)
+                    const nombreProducto = producto.nombre.length > 25 ?
+                        producto.nombre.substring(0, 22) + '...' : producto.nombre;
+                    doc.text(nombreProducto, 20, yPosition);
+
+                    // Cantidad, precio y total
+                    doc.text(cantidad.toString(), 125, yPosition);
+                    doc.text(`$${precio.toLocaleString('es-CL')}`, 140, yPosition);
+                    doc.text(`$${totalProducto.toLocaleString('es-CL')}`, 165, yPosition);
+
+                    yPosition += 8;
+                });
+            }
+
+            // Línea separadora antes del total
+            doc.line(20, yPosition + 5, 190, yPosition + 5);
+
+            // Totales
+            yPosition += 15;
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+            doc.text(`Subtotal: $${subtotal.toLocaleString('es-CL')}`, 140, yPosition);
+
+            // Calcular IVA (19% en Chile)
+            const iva = Math.round(subtotal * 0.19);
+            yPosition += 8;
+            doc.text(`IVA (19%): $${iva.toLocaleString('es-CL')}`, 140, yPosition);
+
+            // Total final
+            const total = subtotal + iva;
+            yPosition += 8;
+            doc.setFontSize(12);
+            doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+            doc.text(`TOTAL: $${total.toLocaleString('es-CL')}`, 140, yPosition);
+
+            // Información adicional
+            yPosition += 20;
+            doc.setFontSize(8);
+            doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+            doc.text('Gracias por tu compra en Huerto Hogar', 105, yPosition, { align: 'center' });
+            yPosition += 6;
+            doc.text('Productos frescos y orgánicos para tu hogar', 105, yPosition, { align: 'center' });
+
+            // Información de contacto
+            yPosition += 15;
+            doc.setFontSize(7);
+            doc.text('HUERTO HOGAR - Venta de productos orgánicos', 105, yPosition, { align: 'center' });
+            yPosition += 4;
+            doc.text('Email: contacto@huertohogar.cl | Tel: +56 9 1234 5678', 105, yPosition, { align: 'center' });
+            yPosition += 4;
+            doc.text('www.huertohogar.cl', 105, yPosition, { align: 'center' });
+
+            // Pie de página con fecha de emisión
+            const fechaEmision = new Date().toLocaleDateString('es-CL') + ' ' + new Date().toLocaleTimeString('es-CL');
+            doc.setFontSize(6);
+            doc.text(`Boleta generada el: ${fechaEmision}`, 20, 285);
+
+            // Guardar el PDF
+            const fileName = `Boleta_HuertoHogar_${compra.numeroOrden}.pdf`;
+            doc.save(fileName);
+
+        } catch (error) {
+            console.error('Error generando PDF:', error);
+            alert('Error al generar el PDF. Por favor, inténtalo de nuevo.');
+        }
     };
 
     /**
      * Simula el envío de la boleta por email
      */
     const enviarBoletaEmail = (compra) => {
-        alert(`Boleta enviada a: ${compra.cliente.correo}\nRevisa tu bandeja de entrada.`);
+        // En una implementación real, aquí se enviaría el email
+        // Por ahora, mostramos un mensaje informativo
+        alert(`Boleta enviada a: ${compra.cliente?.correo || 'tu correo electrónico'}\n\nEn una implementación completa, aquí se enviaría la boleta por email usando un servicio como SendGrid, Mailgun o similar.`);
     };
 
     if (!user) {
