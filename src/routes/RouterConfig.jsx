@@ -1,6 +1,7 @@
 import Home from "../components/pages/Home";
 import PerfilAdmin from "../components/pages/PerfilAdmin";
 import PerfilCliente from "../components/pages/PerfilCliente";
+import PerfilVendedor from "../components/pages/PerfilVendedor";
 import Header from "../components/organisms/Header";
 import Footer from "../components/organisms/Footer";
 import Catalogo from "../components/pages/Catalogo";
@@ -39,6 +40,7 @@ function App() {
                             <Route path="/nosotros" element={<Nosotros />} />
                             <Route path="/perfil-admin" element={<PerfilAdmin />} />
                             <Route path="/perfil-cliente" element={<PerfilCliente />} />
+                            <Route path="/perfil-vendedor" element={<PerfilVendedor />} />
                             <Route path="/gestion-productos" element={<GestionProductos />} />
                             <Route path="/producto/:id" element={<ProductoDetalle />} />
                             <Route path="/contacto" element={<Contacto />} />

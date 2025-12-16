@@ -1,4 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../services/firestoreService";
 
 // 1. Creamos el contexto (la "nube" de datos)
 const CartContext = createContext();
@@ -49,14 +51,34 @@ export const CartProvider = ({ children }) => {
     };
 
     // Aumentar cantidad de un producto
-    const increaseQuantity = (productId) => {
-        setCart((prevCart) =>
-            prevCart.map(item =>
-                item.id === productId
-                    ? { ...item, quantity: (item.quantity || 1) + 1 }
-                    : item
-            )
-        );
+    const increaseQuantity = async (productId) => {
+        try {
+            // Obtener el stock actual del producto desde Firebase
+            const productosCollection = collection(db, "producto");
+            const querySnapshot = await getDocs(productosCollection);
+            const productData = querySnapshot.docs.find(doc => doc.id === productId)?.data();
+
+            if (productData) {
+                const currentStock = productData.stock || 0;
+                const currentQuantity = cart.find(item => item.id === productId)?.quantity || 0;
+
+                if (currentQuantity + 1 > currentStock) {
+                    alert(`No hay suficiente stock. Solo quedan ${currentStock} unidades disponibles.`);
+                    return;
+                }
+            }
+
+            setCart((prevCart) =>
+                prevCart.map(item =>
+                    item.id === productId
+                        ? { ...item, quantity: (item.quantity || 1) + 1 }
+                        : item
+                )
+            );
+        } catch (error) {
+            console.error("Error al verificar stock:", error);
+            alert("Error al verificar el stock. Inténtalo de nuevo.");
+        }
     };
 
     // Disminuir cantidad de un producto

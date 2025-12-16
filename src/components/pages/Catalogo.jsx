@@ -14,8 +14,8 @@ const Catalogo = () => {
     const [busqueda, setBusqueda] = useState('');
     const [categoriaSeleccionada, setCategoriaSeleccionada] = useState('Todas');
 
-    // 2. EXTRAEMOS LA FUNCIÓN addToCart
-    const { addToCart } = useCart();
+    // 2. EXTRAEMOS LA FUNCIÓN addToCart y el carrito
+    const { addToCart, cart } = useCart();
     const { user } = useContext(UserContext);
 
     // Extraer categorías únicas de los productos
@@ -107,26 +107,43 @@ const Catalogo = () => {
                                         <span>🍎</span>
                                     )}
                                 </div>
-                                <div className="card-body text-center">
-                                    <h5 className="card-title">{prod.nombre}</h5>
-                                    <p className="card-text small text-muted">{prod.descripcion}</p>
-                                    <p className="card-text text-success fw-bold fs-5">${prod.precio}</p>
+                                <div className="card-body d-flex flex-column text-center">
+                                    <div className="flex-grow-1">
+                                        <h5 className="card-title">{prod.nombre}</h5>
+                                        <p className="card-text small text-muted" style={{minHeight: '3rem'}}>{prod.descripcion}</p>
+                                        <p className="card-text text-success fw-bold fs-5">${prod.precio}</p>
+                                    </div>
 
-                                    {/* Botón para ver detalles */}
-                                    <Link
-                                        to={`/producto/${prod.id}`}
-                                        className="btn btn-outline-primary w-100 mb-2"
-                                    >
-                                        Ver Detalles 👁️
-                                    </Link>
+                                    <div className="mt-auto">
+                                        {/* Botón para ver detalles */}
+                                        <Link
+                                            to={`/producto/${prod.id}`}
+                                            className="btn btn-outline-primary w-100 mb-2"
+                                        >
+                                            Ver Detalles 👁️
+                                        </Link>
 
-                                    {/* 3. CONECTAMOS EL BOTÓN */}
-                                    <button
-                                        className="btn btn-success w-100"
-                                        onClick={() => addToCart(prod)} // <-- AQUÍ OCURRE LA MAGIA
-                                    >
-                                        Añadir al Carrito 🛒
-                                    </button>
+                                        {/* Mostrar stock disponible */}
+                                        <p className="card-text small text-muted mb-2">
+                                            Stock disponible: <strong>{prod.stock || 0}</strong>
+                                        </p>
+
+                                        {/* 3. CONECTAMOS EL BOTÓN */}
+                                        <button
+                                            className="btn btn-success w-100"
+                                            onClick={() => {
+                                                const currentQuantity = cart.find(item => item.id === prod.id)?.quantity || 0;
+                                                if (currentQuantity + 1 > (prod.stock || 0)) {
+                                                    alert(`No hay suficiente stock. Solo quedan ${prod.stock || 0} unidades disponibles.`);
+                                                    return;
+                                                }
+                                                addToCart(prod);
+                                            }}
+                                            disabled={(prod.stock || 0) <= 0}
+                                        >
+                                            Añadir al Carrito 🛒
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>

@@ -1,11 +1,15 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 // Importamos el hook del carrito
 import { useCart } from '../../contexts/CartContext';
+// Importamos el contexto del usuario
+import { UserContext } from '../../contexts/UserContext';
 
 const Header = () => {
     // Extraemos la cantidad total de items
     const { totalItems } = useCart();
+    // Extraemos el usuario del contexto
+    const { user } = useContext(UserContext);
 
     const headerStyle = {
         background: '#333',
@@ -49,7 +53,14 @@ const Header = () => {
                     )}
                 </Link>
 
-                <Link to="/perfil-cliente" style={linkStyle}>Mi Perfil</Link>
+                {/* Enlace al perfil según el rol del usuario */}
+                {user?.rol === 'admin' ? (
+                    <Link to="/perfil-admin" style={linkStyle}>Mi Perfil</Link>
+                ) : user?.rol === 'vendedor' ? (
+                    <Link to="/perfil-vendedor" style={linkStyle}>Mi Perfil</Link>
+                ) : (
+                    <Link to="/perfil-cliente" style={linkStyle}>Mi Perfil</Link>
+                )}
             </nav>
         </header>
     );

@@ -158,3 +158,120 @@ export async function updateStockAfterPurchase(cartItems){
         throw error;
     }
 }
+
+// Función para obtener estadísticas de ventas para vendedores
+export async function getSalesStatistics(){
+    try {
+        const purchasesCollection = collection(db, "compra");
+        const purchasesSnapshot = await getDocs(purchasesCollection);
+
+        const productSales = {};
+        let totalRevenue = 0;
+        let totalOrders = 0;
+
+        purchasesSnapshot.forEach((doc) => {
+            const purchase = doc.data();
+            totalOrders++;
+            totalRevenue += purchase.total || 0;
+
+            if (purchase.productos && Array.isArray(purchase.productos)) {
+                purchase.productos.forEach((producto) => {
+                    const productId = producto.id;
+                    const quantity = producto.cantidad || 0;
+                    const subtotal = producto.subtotal || 0;
+
+                    if (!productSales[productId]) {
+                        productSales[productId] = {
+                            nombre: producto.nombre || 'Producto desconocido',
+                            totalVendido: 0,
+                            totalIngresos: 0,
+                            cantidadPedidos: 0
+                        };
+                    }
+
+                    productSales[productId].totalVendido += quantity;
+                    productSales[productId].totalIngresos += subtotal;
+                    productSales[productId].cantidadPedidos += 1;
+                });
+            }
+        });
+
+        // Encontrar el producto más vendido
+        let bestSellingProduct = null;
+        let maxSales = 0;
+
+        for (const [productId, data] of Object.entries(productSales)) {
+            if (data.totalVendido > maxSales) {
+                maxSales = data.totalVendido;
+                bestSellingProduct = {
+                    id: productId,
+                    ...data,
+                    porcentajeVentas: totalRevenue > 0 ? ((data.totalIngresos / totalRevenue) * 100).toFixed(1) : 0
+                };
+            }
+        }
+
+        return {
+            totalRevenue,
+            totalOrders,
+            bestSellingProduct,
+            productSales: Object.values(productSales)
+        };
+    } catch (error) {
+        console.error("Error obteniendo estadísticas de ventas:", error);
+        throw error;
+    }
+}
+
+// Función para obtener todos los usuarios (solo para administradores)
+export async function getAllUsers(){
+    try {
+        const usersCollection = collection(db, "usuario");
+        const usersSnapshot = await getDocs(usersCollection);
+
+        const users = [];
+        usersSnapshot.forEach((doc) => {
+            const userData = doc.data();
+            users.push({
+                id: doc.id,
+                ...userData,
+                createAt: userData.createAt,
+                updateAt: userData.updateAt
+            });
+        });
+
+        return users;
+    } catch (error) {
+        console.error("Error obteniendo usuarios:", error);
+        throw error;
+    }
+}
+
+// Función para eliminar un usuario (solo para administradores)
+export async function deleteUser(userId){
+    try {
+        const docRef = doc(db, "usuario", userId);
+        await deleteDoc(docRef);
+        console.log("Usuario eliminado con ID:", userId);
+        return docRef;
+    } catch (error) {
+        console.log("Error al eliminar usuario: ", error);
+        throw error;
+    }
+}
+
+// Función para cambiar el rol de un usuario (solo para administradores)
+export async function updateUserRole(userId, newRole){
+    try {
+        const docRef = doc(db, "usuario", userId);
+        await updateDoc(docRef, {
+            rol: newRole,
+            updateAt: new Date(),
+        });
+        console.log(`Rol del usuario ${userId} actualizado a: ${newRole}`);
+        return docRef;
+    } catch (error) {
+        console.log("Error al actualizar rol del usuario: ", error);
+        throw error;
+    }
+}
